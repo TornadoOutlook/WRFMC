@@ -1,0 +1,6 @@
+{
+  "parent": "arwenweather:block/template_cracked_glass",
+  "textures": {
+    "all": "minecraft:block/purple_stained_glass"
+  }
+}

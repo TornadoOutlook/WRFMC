@@ -1,0 +1,192 @@
+package dev.mcweather.client;
+
+import java.util.Arrays;
+
+/**
+ * Colour tables of the maps. RAW are Pivotal Weather's colour bars as sampled from their maps, in their units
+ * (written by tools/bars/gen_bars.py, do not edit here); the ranges are converted to the units of these maps. Layers
+ * Pivotal has no bar for use the colours of one of these over a range of their own.
+ */
+final class Bars {
+    private Bars() {}
+
+    record Raw(float[] b, int[] c) {}
+
+    static final Raw SFCT = new Raw(new float[]{-61.017f, -56.737f, -53.814f, -51.144f, -48.362f, -45.388f, -41.552f, -35.805f, -30.636f, -26.653f, -21.653f, -16.568f, -12.585f, -10.212f, -8.9916f, -7.9832f, -6.9748f, -5.9664f, -4.0336f, -1.8487f, -0.33613f, 0.94828f, 1.9828f, 3.0172f, 4.0086f, 5f, 5.9914f, 6.9828f, 8.0172f, 9.0517f, 10.085f, 11.102f, 12.076f, 13.051f, 14.068f, 15.042f, 16.017f, 17.034f, 18.051f, 19.068f, 20.085f, 21.059f, 22.034f, 23.008f, 23.983f, 25f, 26.017f, 27.034f, 28.051f, 29.025f, 30f, 30.983f, 31.966f, 32.991f, 34.017f, 35.043f, 36.068f, 37.094f, 38.077f, 39.017f, 40f, 41.008f, 42.017f, 43.025f, 44.034f, 45f, 45.966f, 46.975f, 47.941f, 48.908f, 49.916f, 50.948f, 51.983f, 53.017f, 54.009f, 55f, 55.991f, 56.983f, 58.017f, 59.052f, 60.085f, 61.102f, 62.076f, 63.051f, 64.025f, 65f, 66.017f, 67.034f, 68.051f, 69.068f, 70.042f, 71.017f, 71.992f, 72.966f, 73.983f, 75f, 76.017f, 77.034f, 78.008f, 78.983f, 79.958f, 80.932f, 81.949f, 83.008f, 84.068f, 85.042f, 86.483f, 88.686f, 90.975f, 93.008f, 94.958f, 96.907f, 99.661f, 102.97f, 105.47f, 106.98f, 108.02f, 109.05f, 110.59f, 112.08f, 112.97f, 114.96f, 117.54f, 119.53f, 121.1f},
+            new int[]{0xFF326781, 0xFF497D90, 0xFF5E93A0, 0xFF76A9AD, 0xFF8ABCBD, 0xFF99CEC9, 0xFFAEE3DC, 0xFFABC7D5, 0xFFA3B7D0, 0xFF9C9DCB, 0xFF9380C2, 0xFF8B62BB, 0xFF8855B8, 0xFF864EB6, 0xFF8448B5, 0xFF8343B4, 0xFF813EB2, 0xFF8038B1, 0xFF7B29AD, 0xFF7920AB, 0xFFA037AF, 0xFFA443B3, 0xFFA74FB7, 0xFFAB5CBB, 0xFFAF68BF, 0xFFB374C3, 0xFFB680C7, 0xFFBA8DCC, 0xFFBE99D0, 0xFFC1A5D4, 0xFFC5B1D8, 0xFFC9BDDC, 0xFFCDCAE0, 0xFFD0D6E4, 0xFFD4E2E8, 0xFFDEECF2, 0xFFD1E2EE, 0xFFC5D9EA, 0xFFB8CFE6, 0xFFACC5E3, 0xFF9FBBDF, 0xFF92B2DB, 0xFF86A8D7, 0xFF799ED3, 0xFF6C94CF, 0xFF608BCB, 0xFF5381C7, 0xFF4777C4, 0xFF3A6DC0, 0xFF2D64BC, 0xFF215AB8, 0xFF1450B4, 0xFF0F4455, 0xFF1C4E5A, 0xFF2A585F, 0xFF376363, 0xFF456D68, 0xFF52776D, 0xFF5F8172, 0xFF6D8C77, 0xFF7A967C, 0xFF88A080, 0xFF95AA85, 0xFFA3B58A, 0xFFB0BF8F, 0xFFBDC994, 0xFFCBD399, 0xFFD8DE9D, 0xFFE6E8A2, 0xFFF3F2A7, 0xFFF8EEA2, 0xFFF0E199, 0xFFE8D591, 0xFFE1C888, 0xFFD9BC80, 0xFFD1AF77, 0xFFC9A36F, 0xFFC19666, 0xFFBA8A5E, 0xFFB27D55, 0xFFAA714D, 0xFFA26444, 0xFF9B583C, 0xFF934B33, 0xFF8B3F2B, 0xFF833222, 0xFF7B261A, 0xFF741911, 0xFF6C0D09, 0xFF640000, 0xFF5F0000, 0xFF630507, 0xFF670A0E, 0xFF6C0F15, 0xFF70141C, 0xFF741824, 0xFF781D2B, 0xFF7D2232, 0xFF812739, 0xFF852C40, 0xFF73372D, 0xFF7A4036, 0xFF7D4E3B, 0xFF87573F, 0xFF916448, 0xFF8E6E54, 0xFFA27C73, 0xFFB19086, 0xFFBEA299, 0xFFCDB4AB, 0xFFD6C7BD, 0xFFE6DAD1, 0xFFE6DAD1, 0xFFBFBDBB, 0xFFB6B1AD, 0xFFA9A9A9, 0xFFA2A0A1, 0xFF999999, 0xFF908E8C, 0xFF7F8184, 0xFF7A7876, 0xFF67686E, 0xFF535259, 0xFF444449});
+    static final Raw SFCTD = new Raw(new float[]{-40.976f, -37.927f, -34.939f, -31.951f, -28.963f, -25.976f, -22.988f, -20f, -16.975f, -13.951f, -10.926f, -7.9394f, -4.9697f, -2f, 0.4878f, 2.0122f, 2.9878f, 4.2073f, 5.9451f, 7.7134f, 8.9634f, 10.185f, 11.698f, 12.994f, 14.259f, 15.988f, 18.025f, 20.061f, 22.012f, 24.024f, 25.793f, 27.012f, 28.232f, 29.726f, 31.012f, 32.27f, 33.988f, 35.736f, 37.025f, 38.282f, 39.755f, 40.982f, 42.025f, 43.067f, 44.049f, 45.031f, 46.012f, 46.994f, 48.037f, 49.08f, 50.061f, 51.037f, 52.012f, 52.988f, 54.024f, 55.061f, 56.037f, 57.012f, 57.988f, 58.963f, 60f, 61.043f, 62.025f, 63.006f, 63.988f, 64.969f, 66.012f, 67.055f, 68.037f, 69.018f, 70f, 70.982f, 72.025f, 73.067f, 74.049f, 75.031f, 76.012f, 76.994f, 78.037f, 79.08f, 80.061f, 81.043f, 82.025f, 83.006f, 84.049f, 85.092f, 86.074f, 87.055f, 88.037f, 89.018f, 90.123f},
+            new int[]{0xFF986D4D, 0xFF926A4B, 0xFF8C664A, 0xFF866348, 0xFF806046, 0xFF7A5D44, 0xFF745943, 0xFF6F5641, 0xFF69533F, 0xFF634F3D, 0xFF5D4C3C, 0xFF57493A, 0xFF514538, 0xFF4B4237, 0xFF514738, 0xFF564C3C, 0xFF5A5041, 0xFF5E5545, 0xFF675E4D, 0xFF6F6755, 0xFF746B5A, 0xFF78705E, 0xFF807966, 0xFF857D6A, 0xFF89826F, 0xFF928B77, 0xFF9A947F, 0xFFA39D88, 0xFFABA690, 0xFFB4AF98, 0xFFBCB8A1, 0xFFC1BCA5, 0xFFC5C1A9, 0xFFCDCAB1, 0xFFD2CEB6, 0xFFD6D3BA, 0xFFDFDCC2, 0xFFE7E5CA, 0xFFEBE9CF, 0xFFF0EED3, 0xFFE6F5E6, 0xFFD7F0D7, 0xFFC8EAC8, 0xFFB9E5B9, 0xFFAADFAA, 0xFF9BDA9B, 0xFF8CD48C, 0xFF7DCF7D, 0xFF6EC96E, 0xFF5FC45F, 0xFF30AE30, 0xFF2CA32C, 0xFF279927, 0xFF238E23, 0xFF1E831E, 0xFF1A791A, 0xFF156E15, 0xFF116311, 0xFF0C590C, 0xFF084E08, 0xFF61A3AF, 0xFF5896A0, 0xFF508992, 0xFF477B83, 0xFF3E6E74, 0xFF366166, 0xFF2D5457, 0xFF244648, 0xFF1C393A, 0xFF132C2B, 0xFF66669A, 0xFF605E94, 0xFF59568E, 0xFF534E88, 0xFF4D4682, 0xFF463E7C, 0xFF403676, 0xFF3A2E70, 0xFF33266A, 0xFF2D1E64, 0xFF724071, 0xFF784573, 0xFF7D4B75, 0xFF835076, 0xFF885678, 0xFF8E5B7A, 0xFF93617C, 0xFF99667D, 0xFF9E6C7F, 0xFFA47181});
+    static final Raw WIND_SFC = new Raw(new float[]{8.9461f, 9.7917f, 10.993f, 11.998f, 13.002f, 14.007f, 15.012f, 16.019f, 17.027f, 18.022f, 19.017f, 20.012f, 21.019f, 22.015f, 23.01f, 24.017f, 25.012f, 26.007f, 27.002f, 28.01f, 29.017f, 30.012f, 31.007f, 32.002f, 32.998f, 33.993f, 35f, 36.012f, 37.012f, 38.012f, 39.012f, 40.012f, 41.007f, 42.015f, 43.022f, 44.017f, 45.012f, 46.002f, 47.005f, 47.995f, 48.986f, 49.988f, 50.983f, 51.978f, 52.973f, 53.981f, 54.988f, 55.993f, 56.998f, 58.002f, 59.007f, 60.012f, 61.054f},
+            new int[]{0xFFFFFFFF, 0xFFF0F8FF, 0xFFD7EEFE, 0xFFBEE4FD, 0xFFA4DAFB, 0xFF8BD0FA, 0xFF81B7F1, 0xFF7A9BE6, 0xFF737FDB, 0xFF6C63D1, 0xFF7E64CF, 0xFF9C72D3, 0xFFB980D7, 0xFFD78FDA, 0xFFE28FD8, 0xFFDB80D1, 0xFFD472CA, 0xFFCD64C3, 0xFFC554BB, 0xFFBB44B1, 0xFFB233A8, 0xFFA8229E, 0xFFA21392, 0xFFAB0E77, 0xFFB50A5D, 0xFFBE0542, 0xFFC80028, 0xFFCD0A2D, 0xFFD21332, 0xFFD61D36, 0xFFDB263B, 0xFFE03040, 0xFFE53A45, 0xFFEA434A, 0xFFEE4D4E, 0xFFF26A53, 0xFFF49058, 0xFFF6B65D, 0xFFF9DD62, 0xFFF6EA60, 0xFFEFDE59, 0xFFE8D252, 0xFFE1C64B, 0xFFDABA44, 0xFFD2AE3C, 0xFFCBA235, 0xFFC4962E, 0xFFBD8A27, 0xFFB67E20, 0xFFAE7218, 0xFFA76611, 0xFFA05A0A});
+    static final Raw WIND_UP = new Raw(new float[]{18.864f, 19.46f, 20.909f, 21.903f, 22.898f, 23.892f, 24.886f, 25.93f, 26.948f, 27.965f, 28.983f, 30f, 30.994f, 31.989f, 32.983f, 33.977f, 34.972f, 35.988f, 37.006f, 38.023f, 39.07f, 40.085f, 41.08f, 42.074f, 43.068f, 44.062f, 45.056f, 46.028f, 47f, 48f, 48.972f, 49.917f, 50.909f, 51.932f, 52.926f, 53.92f, 54.915f, 55.909f, 56.903f, 57.898f, 58.892f, 59.886f, 60.93f, 61.948f, 62.965f, 63.983f, 65f, 66.017f, 67.035f, 68.052f, 69.07f, 70.085f, 71.08f, 72.074f, 73.068f, 74.091f, 75.083f, 76.056f, 77.028f, 78f, 78.972f, 80.199f, 81.932f, 83.92f, 85.938f, 87.926f, 89.915f, 91.903f, 93.892f, 95.901f, 97.936f, 99.738f, 100.99f, 101.99f, 102.98f, 103.98f, 104.97f, 105.97f, 106.96f, 107.95f, 108.98f, 109.97f, 110.94f, 111.93f, 112.95f, 113.95f, 114.94f, 115.94f, 116.93f, 117.93f, 118.92f, 119.91f, 120.91f, 121.93f, 122.93f, 123.92f, 124.91f, 125.91f, 126.9f, 127.9f, 128.89f, 129.89f, 130.9f, 131.92f, 132.94f, 133.95f, 135f, 135.99f, 136.99f, 137.98f, 138.98f, 139.97f, 141.02f},
+            new int[]{0xFFFFFFFF, 0xFFF0F8FF, 0xFFE6F4FF, 0xFFDBF0FE, 0xFFD1EBFE, 0xFFC6E7FD, 0xFFBCE3FD, 0xFFB1DFFC, 0xFFA7DBFC, 0xFF9CD6FB, 0xFF92D2FB, 0xFF87CEFA, 0xFF84C2F6, 0xFF81B7F1, 0xFF7EABED, 0xFF7BA0E8, 0xFF7994E4, 0xFF7688DF, 0xFF737DDB, 0xFF7071D6, 0xFF6D66D2, 0xFF6A5ACD, 0xFF7660CF, 0xFF8366D0, 0xFF8F6CD2, 0xFF9C72D3, 0xFFA878D5, 0xFFB47ED6, 0xFFC184D8, 0xFFCD8AD9, 0xFFDA90DB, 0xFFE696DC, 0xFFE390D9, 0xFFE08AD6, 0xFFDD84D3, 0xFFDA7ED0, 0xFFD778CD, 0xFFD472CA, 0xFFD16CC7, 0xFFCE66C4, 0xFFCB60C1, 0xFFC85ABE, 0xFFC453BA, 0xFFC04CB6, 0xFFBC45B2, 0xFFB83EAE, 0xFFB437AA, 0xFFB030A6, 0xFFAC29A2, 0xFFA8229E, 0xFFA41B9A, 0xFFA01496, 0xFFA4128B, 0xFFA81080, 0xFFAC0E75, 0xFFB00C6A, 0xFFB40A5F, 0xFFB80854, 0xFFBC0649, 0xFFC0043E, 0xFFC40233, 0xFFC80028, 0xFFCC082C, 0xFFD01030, 0xFFD41834, 0xFFD82038, 0xFFDC283C, 0xFFE03040, 0xFFE43844, 0xFFE84048, 0xFFEC484C, 0xFFF05050, 0xFFF16052, 0xFFF27054, 0xFFF38056, 0xFFF49058, 0xFFF5A05A, 0xFFF6B05C, 0xFFF7C05E, 0xFFF8D060, 0xFFF9E062, 0xFFFAF064, 0xFFF7EB61, 0xFFF4E65E, 0xFFF1E15B, 0xFFEEDC58, 0xFFEBD755, 0xFFE8D252, 0xFFE5CD4F, 0xFFE2C84C, 0xFFDFC349, 0xFFDCBE46, 0xFFD9B943, 0xFFD6B440, 0xFFD3AF3D, 0xFFD0AA3A, 0xFFCDA537, 0xFFCAA034, 0xFFC79B31, 0xFFC4962E, 0xFFC1912B, 0xFFBE8C28, 0xFFBB8725, 0xFFB88222, 0xFFB57D1F, 0xFFB2781C, 0xFFAF7319, 0xFFAC6E16, 0xFFA96913, 0xFFA66410, 0xFFA35F0D, 0xFFA05A0A});
+    static final Raw PWAT = new Raw(new float[]{0.050279f, 0.10126f, 0.15084f, 0.20112f, 0.2514f, 0.30098f, 0.35056f, 0.40014f, 0.44972f, 0.5f, 0.55028f, 0.59986f, 0.64944f, 0.69902f, 0.7486f, 0.79972f, 0.85085f, 0.90128f, 0.9517f, 1.0021f, 1.0514f, 1.1014f, 1.1514f, 1.2007f, 1.25f, 1.2999f, 1.3497f, 1.4003f, 1.4508f, 1.5007f, 1.5506f, 1.6004f, 1.6503f, 1.7008f, 1.7514f, 1.8007f, 1.85f, 1.8993f, 1.9486f, 1.9986f, 2.0492f, 2.099f, 2.1489f, 2.1987f, 2.2486f, 2.2992f, 2.3497f, 2.3996f, 2.4494f, 2.4993f, 2.5492f, 2.5997f, 2.6503f, 2.7001f, 2.75f, 2.7999f, 2.8497f, 2.9003f, 2.9508f, 3.0007f, 3.052f},
+            new int[]{0xFF433920, 0xFF534A31, 0xFF635A42, 0xFF736B52, 0xFF837C63, 0xFF928C74, 0xFFA29D85, 0xFFB2AD95, 0xFFC2BEA6, 0xFFB9E5B9, 0xFFA5D4A5, 0xFF92C392, 0xFF7EB37E, 0xFF6AA26A, 0xFF579157, 0xFF438043, 0xFF2F702F, 0xFF1C5F1C, 0xFF084E08, 0xFF61A3AF, 0xFF5896A0, 0xFF508992, 0xFF477B83, 0xFF3E6E74, 0xFF366166, 0xFF2D5457, 0xFF244648, 0xFF1C393A, 0xFF132C2B, 0xFF66669A, 0xFF605E94, 0xFF59568E, 0xFF534E88, 0xFF4D4682, 0xFF463E7C, 0xFF403676, 0xFF3A2E70, 0xFF33266A, 0xFF2D1E64, 0xFF724172, 0xFF784674, 0xFF7D4C75, 0xFF835177, 0xFF885779, 0xFF8E5C7A, 0xFF93627C, 0xFF99677E, 0xFF9E6D7F, 0xFFA47281, 0xFFC9978C, 0xFFCEA093, 0xFFD2A99B, 0xFFD7B2A2, 0xFFDBBBAA, 0xFFE0C4B1, 0xFFE4CCB9, 0xFFE9D5C0, 0xFFEDDEC8, 0xFFF2E7CF, 0xFFF6F0D7});
+    static final Raw RH = new Raw(new float[]{-1f, 0.047619f, 1.0476f, 2.0476f, 3.0476f, 4.0476f, 5.0476f, 6.0476f, 7.0476f, 8.0476f, 9.0238f, 10.024f, 11.024f, 12.024f, 13.024f, 14.024f, 15.024f, 16.024f, 17.024f, 18.024f, 19.024f, 20.024f, 21.024f, 22.024f, 23.024f, 24.024f, 25.024f, 26.024f, 27.024f, 28.024f, 29.024f, 30.024f, 31.029f, 32.033f, 33.038f, 34.043f, 35.048f, 36.053f, 37.057f, 38.062f, 39.043f, 40.284f, 42.038f, 44.028f, 45.782f, 47.275f, 49.005f, 51f, 53f, 55f, 57f, 59f, 61.005f, 63.014f, 65.024f, 67.033f, 69.043f, 71.043f, 73.033f, 75.024f, 77.014f, 79.005f, 81f, 83f, 85f, 87f, 88.738f, 89.976f, 90.976f, 91.952f, 92.952f, 93.952f, 94.952f, 95.952f, 96.952f, 97.952f, 98.952f, 99.952f, 101f},
+            new int[]{0xFFA5734D, 0xFF9A6C49, 0xFF8F6546, 0xFF845F42, 0xFF79583E, 0xFF6F513B, 0xFF644A37, 0xFF594333, 0xFF4E3D2F, 0xFF43362C, 0xFF382F28, 0xFF3C352A, 0xFF423A2F, 0xFF474035, 0xFF4D453A, 0xFF524B3F, 0xFF585044, 0xFF5D554A, 0xFF635B4F, 0xFF686054, 0xFF6E6559, 0xFF746B5F, 0xFF797064, 0xFF7F7669, 0xFF847B6F, 0xFF8A8074, 0xFF8F8679, 0xFF958B7E, 0xFF9A9084, 0xFFA09689, 0xFFA59B8E, 0xFFABA194, 0xFFB1A699, 0xFFB6AB9E, 0xFFBCB1A3, 0xFFC1B6A9, 0xFFC7BBAE, 0xFFCCC1B3, 0xFFD2C6B8, 0xFFD7CCBE, 0xFFDDD1C3, 0xFFC8D7C0, 0xFFC0D1BA, 0xFFB8CBB4, 0xFFB0C6AE, 0xFFABC3AB, 0xFFA3BDA5, 0xFF9BB79F, 0xFF93B29A, 0xFF8BAC94, 0xFF83A68E, 0xFF7AA088, 0xFF729B82, 0xFF6A957C, 0xFF628F76, 0xFF5A8970, 0xFF52846A, 0xFF497E64, 0xFF41785E, 0xFF397258, 0xFF316D53, 0xFF29674D, 0xFF216147, 0xFF185B41, 0xFF10563B, 0xFF085035, 0xFF004A2F, 0xFF004123, 0xFF04432E, 0xFF084638, 0xFF0C4843, 0xFF104A4D, 0xFF144D58, 0xFF184F62, 0xFF1C516D, 0xFF205377, 0xFF245682, 0xFF28588C});
+    static final Raw CLOUD = new Raw(new float[]{-0.04902f, 4.6078f, 10f, 14.975f, 19.951f, 24.951f, 29.951f, 34.975f, 40f, 44.976f, 49.951f, 55f, 60.049f, 65.074f, 70.098f, 75.073f, 80.049f, 85.049f, 90.025f, 95f, 100f, 105.05f},
+            new int[]{0xFFFFFFFF, 0xFFF3F3F1, 0xFFE7E6E4, 0xFFDBDAD6, 0xFFCBCAC6, 0xFFB7B6B5, 0xFFA2A1A3, 0xFF8E8D92, 0xFF747780, 0xFF59616F, 0xFF3F4B5D, 0xFF2B425D, 0xFF1D4670, 0xFF0E4983, 0xFF004D96, 0xFF1062A9, 0xFF2177BB, 0xFF318CCE, 0xFF4CA2DC, 0xFF72B8E7, 0xFF98CEF2});
+    static final Raw T850 = new Raw(new float[]{-41f, -39.962f, -38.942f, -37.923f, -36.923f, -35.923f, -34.924f, -33.939f, -32.955f, -31.97f, -30.985f, -30f, -29f, -28f, -27f, -26f, -25f, -24f, -23f, -21.981f, -20.962f, -19.962f, -18.942f, -17.923f, -16.923f, -15.923f, -14.924f, -13.939f, -12.955f, -11.97f, -10.985f, -10f, -9f, -8f, -7f, -6f, -5f, -4.0152f, -3.0303f, -2.0265f, -1.0227f, -0.037879f, 0.98077f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 10f, 10.985f, 11.97f, 12.955f, 13.939f, 14.924f, 15.923f, 16.923f, 17.923f, 18.942f, 19.962f, 20.962f, 21.981f, 23f, 24f, 25f, 26f, 27f, 28f, 29f, 30f, 30.985f, 31.97f, 32.955f, 33.939f, 34.924f, 35.938f, 36.953f, 37.969f, 39.004f, 40.039f, 41.094f},
+            new int[]{0xFFB3ECE0, 0xFFB1E3DE, 0xFFAFDADB, 0xFFAED1D9, 0xFFACC8D7, 0xFFAABFD4, 0xFFA8B7D2, 0xFFA7AECF, 0xFFA5A5CD, 0xFFA39CCB, 0xFFA193C8, 0xFFA08AC6, 0xFF9E81C4, 0xFF9C78C1, 0xFF9A6FBF, 0xFF9866BD, 0xFF975DBA, 0xFF9555B8, 0xFF934CB5, 0xFF9143B3, 0xFF903AB1, 0xFF8E31AE, 0xFF8C28AC, 0xFFA037AF, 0xFFA74CB6, 0xFFAD62BD, 0xFFB477C4, 0xFFBA8DCC, 0xFFC1A2D3, 0xFFC7B7DA, 0xFFCECDE1, 0xFFD4E2E8, 0xFFDEECF2, 0xFFC5D9EA, 0xFFACC5E3, 0xFF92B2DB, 0xFF799ED3, 0xFF608BCB, 0xFF4777C4, 0xFF2D64BC, 0xFF1450B4, 0xFF0F505F, 0xFF286267, 0xFF42746F, 0xFF5B8677, 0xFF74987F, 0xFF8EAA87, 0xFFA7BC8F, 0xFFC0CE97, 0xFFDAE09F, 0xFFF3F2A7, 0xFFF8EEA2, 0xFFEFDF98, 0xFFE6D08E, 0xFFDCC184, 0xFFD3B37A, 0xFFCAA46F, 0xFFC19565, 0xFFB7865B, 0xFFAE7751, 0xFFA56847, 0xFF9C593D, 0xFF924A33, 0xFF893C29, 0xFF802D1E, 0xFF771E14, 0xFF6D0F0A, 0xFF640000, 0xFF5F0000, 0xFF690B10, 0xFF721620, 0xFF7C2130, 0xFF852C40, 0xFF733732, 0xFF8C5A54, 0xFFA67D76, 0xFFBFA098, 0xFFD9C3BA, 0xFFF2E6DC, 0xFFE8DFD6, 0xFFD8D0C8, 0xFFC8C0B9});
+    static final Raw VORT = new Raw(new float[]{-41.97f, -39.848f, -37.879f, -35.909f, -33.939f, -31.894f, -29.848f, -27.879f, -25.909f, -23.939f, -21.894f, -19.848f, -17.879f, -15.909f, -13.864f, -11.818f, -9.8507f, -7.9104f, -5.9701f, -3.9552f, -1.9403f, 0f, 0.98485f, 1.9697f, 2.9924f, 4.0152f, 5f, 5.9701f, 6.9403f, 7.9478f, 8.9552f, 9.9254f, 10.909f, 11.932f, 12.955f, 13.939f, 14.924f, 15.909f, 16.932f, 17.955f, 18.939f, 19.924f, 20.909f, 21.932f, 22.955f, 23.939f, 24.924f, 25.909f, 26.932f, 27.955f, 28.939f, 29.924f, 30.947f, 31.97f, 32.955f, 33.939f, 34.924f, 35.962f, 37f, 38f, 39f, 40f, 41.023f, 42.045f, 43.03f, 44.015f, 45f, 46.007f, 47.015f, 47.985f, 48.955f, 49.963f, 50.985f, 51.97f, 52.955f, 53.939f, 54.962f, 55.985f, 56.97f, 57.955f, 58.939f, 60f},
+            new int[]{0xFF323232, 0xFF3C3C3C, 0xFF474747, 0xFF515151, 0xFF5B5B5B, 0xFF656565, 0xFF707070, 0xFF7A7A7A, 0xFF848484, 0xFF8E8E8E, 0xFF999999, 0xFFA3A3A3, 0xFFADADAD, 0xFFB7B7B7, 0xFFC2C2C2, 0xFFCCCCCC, 0xFFD6D6D6, 0xFFE0E0E0, 0xFFEBEBEB, 0xFFF5F5F5, 0xFFFFFFFF, 0xFFFFFFA0, 0xFFFFF68E, 0xFFFFED7C, 0xFFFFE46B, 0xFFFFDB59, 0xFFFFD347, 0xFFFFCA35, 0xFFFFC124, 0xFFFFB812, 0xFFFFAF00, 0xFFFFA100, 0xFFFC9501, 0xFFF98A01, 0xFFF67E02, 0xFFF37302, 0xFFF16703, 0xFFEE5C03, 0xFFEB5004, 0xFFE84504, 0xFFE53905, 0xFFD92323, 0xFFD11A39, 0xFFC9124F, 0xFFC00964, 0xFFB8007A, 0xFFAD0097, 0xFFA20096, 0xFF980094, 0xFF8D0093, 0xFF830091, 0xFF780090, 0xFF6E008E, 0xFF63008D, 0xFF58008C, 0xFF4E008A, 0xFF430089, 0xFF390087, 0xFF2E0086, 0xFF240084, 0xFF190083, 0xFF010060, 0xFF090D68, 0xFF101B71, 0xFF182879, 0xFF1F3681, 0xFF27438A, 0xFF2E5192, 0xFF365E9B, 0xFF3E6BA3, 0xFF4579AB, 0xFF4D86B4, 0xFF5494BC, 0xFF5CA1C4, 0xFF64AECD, 0xFF6BBCD5, 0xFF73C9DE, 0xFF7AD7E6, 0xFF82E4EE, 0xFF89F2F7, 0xFF91FFFF});
+    static final Raw QPF = new Raw(new float[]{-0.0086047f, 0.030233f, 0.049302f, 0.074688f, 0.1006f, 0.1494f, 0.19881f, 0.24939f, 0.29939f, 0.34939f, 0.39939f, 0.45f, 0.5f, 0.54881f, 0.59821f, 0.64817f, 0.69817f, 0.74817f, 0.79878f, 0.84939f, 0.89939f, 0.95063f, 1.0036f, 1.1012f, 1.1988f, 1.2976f, 1.3964f, 1.4963f, 1.5963f, 1.6963f, 1.7963f, 1.8963f, 1.9976f, 2.247f, 2.497f, 2.747f, 2.997f, 3.25f, 3.5f, 3.744f, 3.9911f, 4.4817f, 4.9817f, 5.4817f, 5.9878f, 6.9878f, 7.9878f, 8.9878f, 9.9878f, 12.47f, 14.97f, 17.561f},
+            new int[]{0xFFDCDCDC, 0xFFBEBEBE, 0xFFA0A0A0, 0xFF828282, 0xFFB7F0BE, 0xFF9FDBB3, 0xFF87C7A7, 0xFF6FB29C, 0xFF579D90, 0xFF3F8885, 0xFF277479, 0xFF146473, 0xFF1450B4, 0xFF2A61BB, 0xFF3F73C2, 0xFF5584C9, 0xFF6B96D0, 0xFF80A7D6, 0xFF96B9DD, 0xFFACCAE4, 0xFFC1DCEB, 0xFFD7EDF2, 0xFFCEBCE0, 0xFFC9ADDB, 0xFFC49ED5, 0xFFBF90D0, 0xFFBA81CA, 0xFFB472C5, 0xFFAF63BF, 0xFFAA55BA, 0xFFA546B4, 0xFFA037AF, 0xFFA53A34, 0xFFAD4842, 0xFFB5554F, 0xFFBD635D, 0xFFC6716B, 0xFFCE7F79, 0xFFD68C86, 0xFFDE9A94, 0xFFF8EEA2, 0xFFEED68C, 0xFFE5BD76, 0xFFDBA560, 0xFFD28C4A, 0xFFC87434, 0xFFAC632D, 0xFF965727, 0xFF814A21, 0xFF6B3E1B, 0xFF553115});
+    static final Raw SNOW = new Raw(new float[]{-0.1f, 0.3f, 0.49815f, 0.75f, 1.0046f, 1.5f, 1.9954f, 2.4907f, 2.9861f, 3.4906f, 3.9953f, 4.4907f, 4.9861f, 5.4906f, 5.9953f, 6.9815f, 7.9722f, 8.9811f, 9.9906f, 10.981f, 11.972f, 13.962f, 15.981f, 17.963f, 19.944f, 21.962f, 23.981f, 25.963f, 27.944f, 29.962f, 31.981f, 33.963f, 35.944f, 39.925f, 43.962f, 47.926f, 51.889f, 55.925f, 59.962f, 64.075f},
+            new int[]{0xFFE1E1E1, 0xFFC8C8C8, 0xFFAFAFAF, 0xFF969696, 0xFFA9E7F2, 0xFF72BFD7, 0xFF3B98BB, 0xFF0470A0, 0xFF0046B0, 0xFF2764BC, 0xFF4D82C8, 0xFF74A0D3, 0xFF9ABEDF, 0xFFC1DCEB, 0xFFC9ADDB, 0xFFC195D2, 0xFFB97EC9, 0xFFB066C1, 0xFFA84FB8, 0xFFA037AF, 0xFF870A47, 0xFF971C5A, 0xFFA72D6E, 0xFFB63F81, 0xFFC65095, 0xFFD662A8, 0xFFEBA7B7, 0xFFE89BA1, 0xFFE68F8A, 0xFFE38274, 0xFFE1765D, 0xFFDE6A47, 0xFFDC8150, 0xFFE19568, 0xFFE6A97F, 0xFFECBD97, 0xFFF1D1AF, 0xFFF6E5C6, 0xFFFBF9DE});
+    static final Raw CAPE = new Raw(new float[]{-12.987f, 191.56f, 292.21f, 392.86f, 493.51f, 594.16f, 694.81f, 795.45f, 896.1f, 996.75f, 1096.2f, 1195.5f, 1296.5f, 1395.8f, 1495.2f, 1595.8f, 1696.4f, 1797.1f, 1897.7f, 1998.4f, 2097.8f, 2197.1f, 2296.5f, 2395.8f, 2495.2f, 2595.8f, 2696.4f, 2797.1f, 2897.7f, 2998.4f, 3097.8f, 3197.1f, 3296.5f, 3395.8f, 3495.2f, 3597f, 3699f, 3801f, 3903f, 4004.8f, 4104.2f, 4203.5f, 4302.9f, 4402.2f, 4501.6f, 4601f, 4700.3f, 4799.7f, 4899f, 4998.4f, 5097.8f, 5197.1f, 5296.5f, 5395.8f, 5495.2f, 5595.8f, 5698.1f, 5798.7f, 5899.4f, 6000f, 6496.8f, 6993.6f, 7490.4f, 7987.2f, 8484f, 8980.8f, 9477.6f, 9974.4f, 10487f},
+            new int[]{0xFFF0F0F0, 0xFFE1E1E1, 0xFFD2D2D2, 0xFFC3C3C3, 0xFFA5A5A5, 0xFF969696, 0xFF878787, 0xFF787878, 0xFF696969, 0xFF37536A, 0xFF436075, 0xFF506D80, 0xFF5C7A8B, 0xFF698796, 0xFF7594A2, 0xFF82A1AD, 0xFF8EAEB8, 0xFF9BBBC3, 0xFFA7C8CE, 0xFFE9DD96, 0xFFE8D186, 0xFFE7C575, 0xFFE6B865, 0xFFE5AC54, 0xFFE5A044, 0xFFE49433, 0xFFE38723, 0xFFE27B12, 0xFFE16F02, 0xFFDC4110, 0xFFD33B17, 0xFFCA351E, 0xFFC12E25, 0xFFB8282C, 0xFFAF2234, 0xFFA61C3B, 0xFF9D1542, 0xFF940F49, 0xFF8B0950, 0xFF73088A, 0xFF7E1894, 0xFF8A289F, 0xFF9538A9, 0xFFA148B3, 0xFFAC59BE, 0xFFB869C8, 0xFFC379D2, 0xFFCF89DD, 0xFFDA99E7, 0xFFE9BEC3, 0xFFE3B0B7, 0xFFDDA3AC, 0xFFD795A0, 0xFFD18894, 0xFFCA7A89, 0xFFC46D7D, 0xFFBE5F71, 0xFFB85266, 0xFFB2445A, 0xFF893D48, 0xFF8F4752, 0xFF96525B, 0xFF9C5C65, 0xFFA2676F, 0xFFA97178, 0xFFAF7C82, 0xFFB6868B, 0xFFBC9195});
+    static final Raw REFL = new Raw(new float[]{7.439f, 12.5f, 15f, 17.47f, 19.94f, 22.454f, 24.985f, 27.5f, 30f, 32.47f, 34.94f, 37.469f, 40.03f, 42.561f, 45.06f, 47.5f, 49.94f, 52.439f, 54.954f, 57.485f, 60f, 62.47f, 64.94f, 67.469f, 70f, 72.593f},
+            new int[]{0xFFD8E2F3, 0xFFB1C5E6, 0xFF8AA8DA, 0xFF628ACD, 0xFF3B6DC1, 0xFF1450B4, 0xFF0F505F, 0xFF42756D, 0xFF769B7C, 0xFFA9C08A, 0xFFFFF371, 0xFFF6D35A, 0xFFEDB344, 0xFFE4942D, 0xFFDB7417, 0xFFD25400, 0xFFCC0000, 0xFFA10205, 0xFF76030A, 0xFFA037AF, 0xFF8125A1, 0xFF611293, 0xFF828282, 0xFFB4B4B4, 0xFFE6E6E6});
+
+    static final Raw PRESS = new Raw(new float[]{895f, 900f, 905f, 910f, 915f, 920f, 925f, 929.33f, 933.67f, 938f, 942f, 946f, 950f, 954f, 958f, 962f, 965.33f, 968.67f, 972f, 974f, 976f, 978f, 980f, 982f, 984f, 986f, 988f, 990f, 992f, 994f, 996f, 998f, 1000f, 1002f, 1004f, 1006f, 1008f, 1010f, 1012f, 1014f, 1016f, 1018f, 1020f, 1022f, 1024f, 1026f, 1028f, 1030f, 1032f, 1034f, 1036f, 1038f, 1040f, 1042f, 1044f, 1046f, 1048f, 1050f, 1052f, 1054f, 1056f, 1058f, 1060f, 1062f, 1064f},
+            new int[]{0xFFFF6EFF, 0xFFFF46F8, 0xFFF627EB, 0xFFE522DE, 0xFFD41DD1, 0xFFC318C4, 0xFFB414B9, 0xFFA510AE, 0xFF960CA3, 0xFF870898, 0xFF78048D, 0xFF64007F, 0xFF57007F, 0xFF4B007F, 0xFF3E007F, 0xFF32007F, 0xFF00287F, 0xFF00327F, 0xFF003C7F, 0xFF00467F, 0xFF00528F, 0xFF0072CF, 0xFF1392FF, 0xFF49ACFF, 0xFF6DBCFF, 0xFF91CCFF, 0xFFA3D4FF, 0xFFC7E4FF, 0xFFB1F1D6, 0xFF95DFBC, 0xFF7AC79B, 0xFF62AF88, 0xFF07A127, 0xFF08B30F, 0xFF21BB0E, 0xFF39C20C, 0xFF52CA0B, 0xFF84D908, 0xFF9CE106, 0xFFCEF003, 0xFFE6F702, 0xFFF3FB01, 0xFFEBE816, 0xFFF4CB0B, 0xFFF4B00B, 0xFFF4950B, 0xFFF47A0B, 0xFFF4520B, 0xFFE83709, 0xFFCD2007, 0xFFBA130F, 0xFFAC0E13, 0xFF8C0000, 0xFF780000, 0xFF8C3232, 0xFFB46464, 0xFFC87878, 0xFFF0A0A0, 0xFFFFB4B4, 0xFFFFC8C8, 0xFFFFDCDC, 0xFFFFF0F0, 0xFFE2E2E2, 0xFFC5C5C5});
+
+    /**
+     * c[i] fills b[i]..b[i + 1]; below b[0]: under (0 = nothing drawn), above the end the last colour. ticks: values
+     * written on the bar.
+     */
+    record Table(float[] b, int[] c, int under, float[] ticks) {
+        int at(float v) {
+            if (v < b[0]) return under;
+            int k = Arrays.binarySearch(b, v);
+            if (k < 0) k = -k - 2;
+            return c[Math.min(k, c.length - 1)];
+        }
+        /** Place of a value along the bar, whose cells are all equally wide: 0 to 1. */
+        double pos(float v) {
+            int k = 0; while (k < c.length - 1 && v >= b[k + 1]) k++;
+            return Math.max(0, Math.min(1, (k + (v - b[k]) / (b[k + 1] - b[k])) / c.length));
+        }
+    }
+
+    private interface F { double of(double v); }
+    /**
+     * Bar r with its bounds changed by f; from: the value below which nothing is drawn (nan: the first colour goes
+     * on).
+     */
+    private static Table t(Raw r, F f, double from, double... ticks) {
+        int n = r.c.length, s = 0; float[] b = new float[n + 1];
+        for (int i = 0; i <= n; i++) b[i] = (float) f.of(r.b[i]);
+        while (from == from && s < n - 1 && b[s + 1] <= from * 1.0001) s++;
+        b = Arrays.copyOfRange(b, s, n + 1); int[] c = Arrays.copyOfRange(r.c, s, n);
+        if (from == from) b[0] = (float) from;
+        return new Table(b, c, from == from ? 0 : c[0], tick(ticks));
+    }
+    /** Colours c in equal steps from lo to hi. */
+    private static Table even(int[] c, double lo, double hi, double from, double... ticks) {
+        float[] b = new float[c.length + 1];
+        for (int i = 0; i < b.length; i++) b[i] = (float) (lo + (hi - lo) * i / c.length);
+        if (from == from) b[0] = (float) from;
+        return new Table(b, c, from == from ? 0 : c[0], tick(ticks));
+    }
+    private static float[] tick(double[] t) { float[] o = new float[t.length]; for (int i = 0; i < o.length; i++) o[i] = (float) t[i]; return o; }
+    private static int[] back(int[] c) { int[] o = new int[c.length]; for (int i = 0; i < o.length; i++) o[i] = c[c.length - 1 - i]; return o; }
+
+    private static final double NO = Double.NaN, KT = 0.514444, IN = 25.4;
+    private static final F C = f -> (f - 32) * 5 / 9, MS = v -> v * KT, MM = v -> v * IN, SAME = v -> v;
+    /** Cold and warm side of the 850 hPa temperatures around white. */
+    private static final int[] DIV = {0xFF1450B4, 0xFF2D64BC, 0xFF4777C4, 0xFF608BCB, 0xFF799ED3, 0xFF92B2DB, 0xFFACC5E3, 0xFFC5D9EA, 0xFFDEECF2, 0xFFFFFFFF,
+            0xFFF8EEA2, 0xFFE6D08E, 0xFFD3B37A, 0xFFC19565, 0xFFAE7751, 0xFF9C593D, 0xFF893C29, 0xFF771E14, 0xFF640000};
+
+    // Pivotal's own bar and range
+    static final Table TEMP = t(SFCT, C, NO, -50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50), DEW = t(SFCTD, C, NO, -40, -30, -20, -10, 0, 5, 10, 15, 20, 25),
+            WIND = t(WIND_SFC, MS, NO, 5, 10, 15, 20, 25, 30), JET = t(WIND_UP, MS, NO, 10, 20, 30, 40, 50, 60, 70), WATER = t(PWAT, MM, NO, 10, 20, 30, 40, 50, 60, 70),
+            HUM = t(RH, SAME, NO, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100), SKY = t(CLOUD, SAME, NO, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100),
+            UPT = t(T850, SAME, NO, -40, -30, -20, -10, 0, 10, 20, 30, 40), SPIN500 = t(VORT, SAME, NO, -40, -20, 0, 10, 20, 30, 40, 50),
+            RAIN = t(QPF, MM, 0.254, 0.25, 2.5, 5, 10, 15, 20, 25, 50, 100, 250), SNOWCM = t(SNOW, v -> v * 2.54, 0.254, 0.25, 2.5, 5, 10, 15, 25, 50, 100, 150),
+            FUEL = t(CAPE, SAME, NO, 500, 1000, 2000, 3000, 4000, 5000, 6000), ECHO = t(REFL, SAME, 5, 10, 20, 30, 40, 50, 60, 70);
+    // their colours, ranges of our own
+    static final Table TORN = t(CAPE, v -> v / 500, NO, 1, 2, 4, 6, 8, 10, 12), CELL = t(CAPE, v -> v / 250, NO, 2, 4, 8, 12, 16, 20, 24), HELI = t(CAPE, v -> v / 5, NO, 100, 200, 400, 600, 800, 1000, 1200),
+            LID = t(CAPE, v -> v / 10, NO, 25, 50, 100, 200, 300, 400, 500), LAPSE = even(CAPE.c, 4, 10, NO, 4, 5, 6, 7, 8, 9, 10), JET250 = t(WIND_UP, v -> v * KT * 1.4, NO, 20, 30, 40, 50, 60, 70, 80, 90, 100),
+            PRES = t(PRESS, SAME, NO, 925, 950, 972, 984, 996, 1008, 1020, 1032, 1044, 1056), THICK = t(T850, v -> 540 + 1.2 * v, NO, 500, 510, 520, 530, 540, 550, 560, 570, 580),
+            THETAE = even(SFCT.c, 250, 380, NO, 260, 280, 300, 320, 340, 360), LCL = even(back(RH.c), 0, 4000, NO, 500, 1000, 1500, 2000, 2500, 3000, 3500), FREEZE = even(T850.c, 0, 6000, NO, 1000, 2000, 3000, 4000, 5000),
+            DEPTH = even(PWAT.c, 0, 4000, NO, 500, 1000, 1500, 2000, 2500, 3000, 3500), LOCAL = even(DIV, -8, 8, NO, -6, -4, -2, 0, 2, 4, 6), LIFT = even(DIV, -5, 5, NO, -4, -2, 0, 2, 4),
+            LIFTCM = even(DIV, -10, 10, NO, -8, -4, 0, 4, 8), HEAT = even(DIV, -500, 500, NO, -400, -200, 0, 200, 400), SPIN10 = t(VORT, v -> v * 15 / 55, NO, -10, -5, 0, 5, 10, 15),
+            HAIL = t(SNOW, v -> v * 0.5, 0.1, 0.1, 1, 2, 3, 5, 10, 20), FLOOD = t(QPF, v -> v * 0.3, 0.05, 0.1, 0.2, 0.3, 0.6, 1, 2, 4), SPEED = even(WIND_SFC.c, 0, 10, 0.1, 1, 2, 3, 4, 5, 6, 7, 8, 9),
+            FLOW = flow();
+
+    private static Table flow() {                             // log scale, 0.3 to 1000 m3/s
+        int n = QPF.c.length; float[] b = new float[n + 1];
+        for (int i = 0; i <= n; i++) b[i] = (float) (0.3 * Math.pow(10, 3.5 * i / n));
+        return new Table(b, QPF.c, 0, new float[]{0.3f, 1, 3, 10, 30, 100, 300, 1000});
+    }
+
+    private static Table base, top; private static double topK = Double.NaN;
+    /**
+     * Cloud heights are world y, so their range follows the blocks per metre of the world: to 6 km (base) and 16 km
+     * (top) above the sea.
+     */
+    private static synchronized Table height(boolean isTop) {
+        double k = dev.mcweather.link.WorldScale.k;
+        if (k != topK) {
+            topK = k; double[] a = new double[5], b = new double[7];
+            for (int i = 0; i < a.length; i++) a[i] = Math.round((63 + 1000 * (i + 1) / k) / 10) * 10;
+            for (int i = 0; i < b.length; i++) b[i] = Math.round((63 + 2000 * (i + 1) / k) / 10) * 10;
+            base = even(PWAT.c, 63, 63 + 6000 / k, NO, a); top = even(PWAT.c, 63, 63 + 16000 / k, NO, b);
+        }
+        return isTop ? top : base;
+    }
+
+    /** The marks of a layer's scale (its own values), at round numbers of the unit shown. */
+    static float[] ticks(WeatherMapScreen.Layer l) {
+        float[] c = of(l).ticks();
+        if (!dev.mcweather.Units.fahrenheit) return c;
+        return switch (l) {
+            case TEMP, TSK, S_TEMP -> marks(-60, 120, 20, 32);
+            case DEW, S_DEW -> marks(-40, 80, 10, 32);
+            case S_T850 -> marks(-40, 100, 20, 32);
+            case LOCAL -> marks(-12, 12, 4, 0);
+            case S_LR75, S_LR3 -> marks(8, 18, 2, 0);
+            default -> c;
+        };
+    }
+    private static float[] marks(int lo, int hi, int step, int zero) { float[] o = new float[(hi - lo) / step + 1]; for (int i = 0; i < o.length; i++) o[i] = (lo + i * step - zero) / 1.8f; return o; }
+    static String label(WeatherMapScreen.Layer l, float v) {
+        float s = WeatherMapScreen.inUnit(l, v); if (s != v) s = Math.round(s * 100) / 100f;
+        return s == Math.rint(s) ? String.valueOf((int) s) : String.valueOf(s);
+    }
+
+    /** null: land heights, drawn by WeatherMapScreen.colour. */
+    static Table of(WeatherMapScreen.Layer l) {
+        return switch (l) {
+            case TEMP, TSK, S_TEMP -> TEMP;
+            case DEW, S_DEW -> DEW;
+            case LOCAL -> LOCAL;
+            case RH, S_RH, S_RH700 -> HUM;
+            case MSLP, SYNOP -> PRES;
+            case WIND, S_WIND, S_SHR1 -> WIND;
+            case MAXWIND, CWIND, S_CWIND, S_W850, JET500, S_SHR6 -> JET;
+            case S_JET250 -> JET250;
+            case W15 -> LIFT;
+            case S_W15 -> LIFTCM;
+            case SPIN -> SPIN10;
+            case S_VORT -> SPIN500;
+            case RAIN, ACC, S_RAIN -> RAIN;
+            case RADAR, RADAR1 -> ECHO;
+            case SNOW, SNOWD, SNOWH -> SNOWCM;
+            case HAIL -> HAIL;
+            case CLOUD -> SKY;
+            case BASE -> height(false);
+            case TOP -> height(true);
+            case CAPE, S_CAPE, S_MLCAPE -> FUEL;
+            case S_CIN -> LID;
+            case STP, S_STP -> TORN;
+            case S_SCP -> CELL;
+            case S_SRH1, S_SRH3 -> HELI;
+            case S_LR75, S_LR3 -> LAPSE;
+            case S_LCL -> LCL;
+            case S_FRZ -> FREEZE;
+            case S_T850 -> UPT;
+            case S_THE850 -> THETAE;
+            case S_THICK -> THICK;
+            case PW, S_PW -> WATER;
+            case PBL -> DEPTH;
+            case HFX -> HEAT;
+            case RIVER -> FLOW;
+            case FLOOD -> FLOOD;
+            case FLOODV -> SPEED;
+            case ELEV, S_LAND, KOPPEN, S_KOPPEN -> null;
+        };
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.mcweather.client.voxymixin",
+  "plugin": "dev.mcweather.client.far.VoxyPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["RenderDataFactoryMixin", "SectionUpdateRouterMixin"],
+  "injectors": {"defaultRequire": 0}
+}

@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+
+# Saved weather and logs
+sidecar/state/
+*.log
+
+# Gradle and Fabric
+mod/.gradle/
+mod/build/
+mod/run/
+mod/logs/
+
+# Other people's mods, needed only to compile
+mod/libs/
+
+# Built modpack
+dist/
+
+# Editors
+.idea/
+.vscode/

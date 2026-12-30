@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_glass_pane_post",
+  "textures": {
+    "crack": "arwenweather:block/glass_crack"
+  }
+}

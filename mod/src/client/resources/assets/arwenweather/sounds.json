@@ -1,0 +1,490 @@
+{
+  "wind.base": {
+    "sounds": [
+      {
+        "name": "arwenweather:wind_base",
+        "stream": true
+      }
+    ]
+  },
+  "wind.howl": {
+    "sounds": [
+      {
+        "name": "arwenweather:wind_howl",
+        "stream": true
+      }
+    ]
+  },
+  "wind.leaves": {
+    "sounds": [
+      {
+        "name": "arwenweather:wind_leaves",
+        "stream": true
+      }
+    ]
+  },
+  "wind.gale": {
+    "sounds": [
+      {
+        "name": "arwenweather:wind_gale",
+        "stream": true
+      }
+    ]
+  },
+  "wind.ear": {
+    "sounds": [
+      {
+        "name": "arwenweather:wind_ear",
+        "stream": true
+      }
+    ]
+  },
+  "thunder.close": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_close1"
+      },
+      {
+        "name": "arwenweather:thunder_close2"
+      },
+      {
+        "name": "arwenweather:thunder_close3"
+      },
+      {
+        "name": "arwenweather:thunder_close4"
+      },
+      {
+        "name": "arwenweather:thunder_close5"
+      },
+      {
+        "name": "arwenweather:thunder_close6"
+      }
+    ]
+  },
+  "thunder.near": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_near1"
+      },
+      {
+        "name": "arwenweather:thunder_near2"
+      },
+      {
+        "name": "arwenweather:thunder_near3"
+      },
+      {
+        "name": "arwenweather:thunder_near4"
+      },
+      {
+        "name": "arwenweather:thunder_near5"
+      },
+      {
+        "name": "arwenweather:thunder_near6"
+      }
+    ]
+  },
+  "thunder.mid": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_mid1"
+      },
+      {
+        "name": "arwenweather:thunder_mid2"
+      },
+      {
+        "name": "arwenweather:thunder_mid3"
+      },
+      {
+        "name": "arwenweather:thunder_mid4"
+      },
+      {
+        "name": "arwenweather:thunder_mid5"
+      },
+      {
+        "name": "arwenweather:thunder_mid6"
+      }
+    ]
+  },
+  "thunder.far": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_far1"
+      },
+      {
+        "name": "arwenweather:thunder_far2"
+      },
+      {
+        "name": "arwenweather:thunder_far3"
+      },
+      {
+        "name": "arwenweather:thunder_far4"
+      },
+      {
+        "name": "arwenweather:thunder_far5"
+      },
+      {
+        "name": "arwenweather:thunder_far6"
+      }
+    ]
+  },
+  "thunder.vfar": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_vfar1"
+      },
+      {
+        "name": "arwenweather:thunder_vfar2"
+      },
+      {
+        "name": "arwenweather:thunder_vfar3"
+      },
+      {
+        "name": "arwenweather:thunder_vfar4"
+      },
+      {
+        "name": "arwenweather:thunder_vfar5"
+      },
+      {
+        "name": "arwenweather:thunder_vfar6"
+      }
+    ]
+  },
+  "thunder.roll": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_roll1"
+      },
+      {
+        "name": "arwenweather:thunder_roll2"
+      },
+      {
+        "name": "arwenweather:thunder_roll3"
+      },
+      {
+        "name": "arwenweather:thunder_roll4"
+      },
+      {
+        "name": "arwenweather:thunder_roll5"
+      },
+      {
+        "name": "arwenweather:thunder_roll6"
+      }
+    ]
+  },
+  "thunder.bang": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_bang1"
+      },
+      {
+        "name": "arwenweather:thunder_bang2"
+      },
+      {
+        "name": "arwenweather:thunder_bang3"
+      },
+      {
+        "name": "arwenweather:thunder_bang4"
+      },
+      {
+        "name": "arwenweather:thunder_bang5"
+      },
+      {
+        "name": "arwenweather:thunder_bang6"
+      }
+    ]
+  },
+  "wind.forest_roar": {
+    "sounds": [
+      {
+        "name": "arwenweather:forest_roar",
+        "stream": true
+      }
+    ]
+  },
+  "strike.zap": {
+    "sounds": [
+      {
+        "name": "arwenweather:strike_zap1"
+      },
+      {
+        "name": "arwenweather:strike_zap2"
+      },
+      {
+        "name": "arwenweather:strike_zap3"
+      },
+      {
+        "name": "arwenweather:strike_zap4"
+      }
+    ]
+  },
+  "wind.indoor": {
+    "sounds": [
+      {
+        "name": "arwenweather:wind_indoor",
+        "stream": true
+      }
+    ]
+  },
+  "wind.creak": {
+    "sounds": [
+      {
+        "name": "arwenweather:wind_creak",
+        "stream": true
+      }
+    ]
+  },
+  "rain.roof": {
+    "sounds": [
+      {
+        "name": "arwenweather:rain_roof",
+        "stream": true
+      }
+    ]
+  },
+  "rain.roof_dull": {
+    "sounds": [
+      {
+        "name": "arwenweather:rain_roof_dull",
+        "stream": true
+      }
+    ]
+  },
+  "rain.roof_heavy": {
+    "sounds": [
+      {
+        "name": "arwenweather:rain_roof_heavy",
+        "stream": true
+      }
+    ]
+  },
+  "hail.roof": {
+    "sounds": [
+      {
+        "name": "arwenweather:hail_roof",
+        "stream": true
+      }
+    ]
+  },
+  "thunder.close_in": {
+    "sounds": [
+      "arwenweather:thunder_close_in1",
+      "arwenweather:thunder_close_in2",
+      "arwenweather:thunder_close_in3",
+      "arwenweather:thunder_close_in4",
+      "arwenweather:thunder_close_in5",
+      "arwenweather:thunder_close_in6"
+    ]
+  },
+  "thunder.near_in": {
+    "sounds": [
+      "arwenweather:thunder_near_in1",
+      "arwenweather:thunder_near_in2",
+      "arwenweather:thunder_near_in3",
+      "arwenweather:thunder_near_in4",
+      "arwenweather:thunder_near_in5",
+      "arwenweather:thunder_near_in6"
+    ]
+  },
+  "thunder.mid_in": {
+    "sounds": [
+      "arwenweather:thunder_mid_in1",
+      "arwenweather:thunder_mid_in2",
+      "arwenweather:thunder_mid_in3",
+      "arwenweather:thunder_mid_in4",
+      "arwenweather:thunder_mid_in5",
+      "arwenweather:thunder_mid_in6"
+    ]
+  },
+  "thunder.far_in": {
+    "sounds": [
+      "arwenweather:thunder_far_in1",
+      "arwenweather:thunder_far_in2",
+      "arwenweather:thunder_far_in3",
+      "arwenweather:thunder_far_in4",
+      "arwenweather:thunder_far_in5",
+      "arwenweather:thunder_far_in6"
+    ]
+  },
+  "thunder.vfar_in": {
+    "sounds": [
+      "arwenweather:thunder_vfar_in1",
+      "arwenweather:thunder_vfar_in2",
+      "arwenweather:thunder_vfar_in3",
+      "arwenweather:thunder_vfar_in4",
+      "arwenweather:thunder_vfar_in5",
+      "arwenweather:thunder_vfar_in6"
+    ]
+  },
+  "thunder.roll_in": {
+    "sounds": [
+      "arwenweather:thunder_roll_in1",
+      "arwenweather:thunder_roll_in2",
+      "arwenweather:thunder_roll_in3",
+      "arwenweather:thunder_roll_in4",
+      "arwenweather:thunder_roll_in5",
+      "arwenweather:thunder_roll_in6"
+    ]
+  },
+  "thunder.bang_in": {
+    "sounds": [
+      "arwenweather:thunder_bang_in1",
+      "arwenweather:thunder_bang_in2",
+      "arwenweather:thunder_bang_in3",
+      "arwenweather:thunder_bang_in4",
+      "arwenweather:thunder_bang_in5",
+      "arwenweather:thunder_bang_in6"
+    ]
+  },
+  "hail.glass": {
+    "sounds": [
+      {
+        "name": "arwenweather:hail_glass",
+        "stream": true
+      }
+    ]
+  },
+  "flood.stream": {
+    "sounds": [
+      {
+        "name": "arwenweather:flood_stream",
+        "stream": true
+      }
+    ]
+  },
+  "flood.torrent": {
+    "sounds": [
+      {
+        "name": "arwenweather:flood_torrent",
+        "stream": true
+      }
+    ]
+  },
+  "flood.rumble": {
+    "sounds": [
+      {
+        "name": "arwenweather:flood_rumble",
+        "stream": true
+      }
+    ]
+  },
+  "rain.outside": {
+    "sounds": [
+      {
+        "name": "arwenweather:rain_outside",
+        "stream": true
+      }
+    ]
+  },
+  "thunder.peal": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_peal1",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal2",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal3",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal4",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal5",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal6",
+        "stream": true
+      }
+    ]
+  },
+  "thunder.peal_in": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_peal_in1",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal_in2",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal_in3",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal_in4",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal_in5",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_peal_in6",
+        "stream": true
+      }
+    ]
+  },
+  "thunder.growl": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_growl1",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl2",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl3",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl4",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl5",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl6",
+        "stream": true
+      }
+    ]
+  },
+  "thunder.growl_in": {
+    "sounds": [
+      {
+        "name": "arwenweather:thunder_growl_in1",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl_in2",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl_in3",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl_in4",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl_in5",
+        "stream": true
+      },
+      {
+        "name": "arwenweather:thunder_growl_in6",
+        "stream": true
+      }
+    ]
+  }
+}

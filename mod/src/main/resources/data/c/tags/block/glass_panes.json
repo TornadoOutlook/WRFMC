@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "arwenweather:cracked_glass_pane",
+    "arwenweather:cracked_white_stained_glass_pane",
+    "arwenweather:cracked_orange_stained_glass_pane",
+    "arwenweather:cracked_magenta_stained_glass_pane",
+    "arwenweather:cracked_light_blue_stained_glass_pane",
+    "arwenweather:cracked_yellow_stained_glass_pane",
+    "arwenweather:cracked_lime_stained_glass_pane",
+    "arwenweather:cracked_pink_stained_glass_pane",
+    "arwenweather:cracked_gray_stained_glass_pane",
+    "arwenweather:cracked_light_gray_stained_glass_pane",
+    "arwenweather:cracked_cyan_stained_glass_pane",
+    "arwenweather:cracked_purple_stained_glass_pane",
+    "arwenweather:cracked_blue_stained_glass_pane",
+    "arwenweather:cracked_brown_stained_glass_pane",
+    "arwenweather:cracked_green_stained_glass_pane",
+    "arwenweather:cracked_red_stained_glass_pane",
+    "arwenweather:cracked_black_stained_glass_pane"
+  ]
+}

@@ -1,0 +1,220 @@
+{
+ "variants": {
+  "drop=0,layers=1": {
+   "model": "arwenweather:block/hail_sunken_0_1"
+  },
+  "drop=0,layers=2": {
+   "model": "arwenweather:block/hail_sunken_0_2"
+  },
+  "drop=0,layers=3": {
+   "model": "arwenweather:block/hail_sunken_0_3"
+  },
+  "drop=0,layers=4": {
+   "model": "arwenweather:block/hail_sunken_0_4"
+  },
+  "drop=0,layers=5": {
+   "model": "arwenweather:block/hail_sunken_0_5"
+  },
+  "drop=0,layers=6": {
+   "model": "arwenweather:block/hail_sunken_0_6"
+  },
+  "drop=0,layers=7": {
+   "model": "arwenweather:block/hail_sunken_0_7"
+  },
+  "drop=0,layers=8": {
+   "model": "arwenweather:block/hail_sunken_0_8"
+  },
+  "drop=1,layers=1": {
+   "model": "arwenweather:block/hail_sunken_1_1"
+  },
+  "drop=1,layers=2": {
+   "model": "arwenweather:block/hail_sunken_1_2"
+  },
+  "drop=1,layers=3": {
+   "model": "arwenweather:block/hail_sunken_1_3"
+  },
+  "drop=1,layers=4": {
+   "model": "arwenweather:block/hail_sunken_1_4"
+  },
+  "drop=1,layers=5": {
+   "model": "arwenweather:block/hail_sunken_1_5"
+  },
+  "drop=1,layers=6": {
+   "model": "arwenweather:block/hail_sunken_1_6"
+  },
+  "drop=1,layers=7": {
+   "model": "arwenweather:block/hail_sunken_1_7"
+  },
+  "drop=1,layers=8": {
+   "model": "arwenweather:block/hail_sunken_1_8"
+  },
+  "drop=2,layers=1": {
+   "model": "arwenweather:block/hail_sunken_2_1"
+  },
+  "drop=2,layers=2": {
+   "model": "arwenweather:block/hail_sunken_2_2"
+  },
+  "drop=2,layers=3": {
+   "model": "arwenweather:block/hail_sunken_2_3"
+  },
+  "drop=2,layers=4": {
+   "model": "arwenweather:block/hail_sunken_2_4"
+  },
+  "drop=2,layers=5": {
+   "model": "arwenweather:block/hail_sunken_2_5"
+  },
+  "drop=2,layers=6": {
+   "model": "arwenweather:block/hail_sunken_2_6"
+  },
+  "drop=2,layers=7": {
+   "model": "arwenweather:block/hail_sunken_2_7"
+  },
+  "drop=2,layers=8": {
+   "model": "arwenweather:block/hail_sunken_2_8"
+  },
+  "drop=3,layers=1": {
+   "model": "arwenweather:block/hail_sunken_3_1"
+  },
+  "drop=3,layers=2": {
+   "model": "arwenweather:block/hail_sunken_3_2"
+  },
+  "drop=3,layers=3": {
+   "model": "arwenweather:block/hail_sunken_3_3"
+  },
+  "drop=3,layers=4": {
+   "model": "arwenweather:block/hail_sunken_3_4"
+  },
+  "drop=3,layers=5": {
+   "model": "arwenweather:block/hail_sunken_3_5"
+  },
+  "drop=3,layers=6": {
+   "model": "arwenweather:block/hail_sunken_3_6"
+  },
+  "drop=3,layers=7": {
+   "model": "arwenweather:block/hail_sunken_3_7"
+  },
+  "drop=3,layers=8": {
+   "model": "arwenweather:block/hail_sunken_3_8"
+  },
+  "drop=4,layers=1": {
+   "model": "arwenweather:block/hail_sunken_4_1"
+  },
+  "drop=4,layers=2": {
+   "model": "arwenweather:block/hail_sunken_4_2"
+  },
+  "drop=4,layers=3": {
+   "model": "arwenweather:block/hail_sunken_4_3"
+  },
+  "drop=4,layers=4": {
+   "model": "arwenweather:block/hail_sunken_4_4"
+  },
+  "drop=4,layers=5": {
+   "model": "arwenweather:block/hail_sunken_4_5"
+  },
+  "drop=4,layers=6": {
+   "model": "arwenweather:block/hail_sunken_4_6"
+  },
+  "drop=4,layers=7": {
+   "model": "arwenweather:block/hail_sunken_4_7"
+  },
+  "drop=4,layers=8": {
+   "model": "arwenweather:block/hail_sunken_4_8"
+  },
+  "drop=5,layers=1": {
+   "model": "arwenweather:block/hail_sunken_5_1"
+  },
+  "drop=5,layers=2": {
+   "model": "arwenweather:block/hail_sunken_5_2"
+  },
+  "drop=5,layers=3": {
+   "model": "arwenweather:block/hail_sunken_5_3"
+  },
+  "drop=5,layers=4": {
+   "model": "arwenweather:block/hail_sunken_5_4"
+  },
+  "drop=5,layers=5": {
+   "model": "arwenweather:block/hail_sunken_5_5"
+  },
+  "drop=5,layers=6": {
+   "model": "arwenweather:block/hail_sunken_5_6"
+  },
+  "drop=5,layers=7": {
+   "model": "arwenweather:block/hail_sunken_5_7"
+  },
+  "drop=5,layers=8": {
+   "model": "arwenweather:block/hail_sunken_5_8"
+  },
+  "drop=6,layers=1": {
+   "model": "arwenweather:block/hail_sunken_6_1"
+  },
+  "drop=6,layers=2": {
+   "model": "arwenweather:block/hail_sunken_6_2"
+  },
+  "drop=6,layers=3": {
+   "model": "arwenweather:block/hail_sunken_6_3"
+  },
+  "drop=6,layers=4": {
+   "model": "arwenweather:block/hail_sunken_6_4"
+  },
+  "drop=6,layers=5": {
+   "model": "arwenweather:block/hail_sunken_6_5"
+  },
+  "drop=6,layers=6": {
+   "model": "arwenweather:block/hail_sunken_6_6"
+  },
+  "drop=6,layers=7": {
+   "model": "arwenweather:block/hail_sunken_6_7"
+  },
+  "drop=6,layers=8": {
+   "model": "arwenweather:block/hail_sunken_6_8"
+  },
+  "drop=7,layers=1": {
+   "model": "arwenweather:block/hail_sunken_7_1"
+  },
+  "drop=7,layers=2": {
+   "model": "arwenweather:block/hail_sunken_7_2"
+  },
+  "drop=7,layers=3": {
+   "model": "arwenweather:block/hail_sunken_7_3"
+  },
+  "drop=7,layers=4": {
+   "model": "arwenweather:block/hail_sunken_7_4"
+  },
+  "drop=7,layers=5": {
+   "model": "arwenweather:block/hail_sunken_7_5"
+  },
+  "drop=7,layers=6": {
+   "model": "arwenweather:block/hail_sunken_7_6"
+  },
+  "drop=7,layers=7": {
+   "model": "arwenweather:block/hail_sunken_7_7"
+  },
+  "drop=7,layers=8": {
+   "model": "arwenweather:block/hail_sunken_7_8"
+  },
+  "drop=8,layers=1": {
+   "model": "arwenweather:block/hail_sunken_8_1"
+  },
+  "drop=8,layers=2": {
+   "model": "arwenweather:block/hail_sunken_8_2"
+  },
+  "drop=8,layers=3": {
+   "model": "arwenweather:block/hail_sunken_8_3"
+  },
+  "drop=8,layers=4": {
+   "model": "arwenweather:block/hail_sunken_8_4"
+  },
+  "drop=8,layers=5": {
+   "model": "arwenweather:block/hail_sunken_8_5"
+  },
+  "drop=8,layers=6": {
+   "model": "arwenweather:block/hail_sunken_8_6"
+  },
+  "drop=8,layers=7": {
+   "model": "arwenweather:block/hail_sunken_8_7"
+  },
+  "drop=8,layers=8": {
+   "model": "arwenweather:block/hail_sunken_8_8"
+  }
+ }
+}

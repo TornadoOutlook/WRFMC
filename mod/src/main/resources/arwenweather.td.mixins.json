@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.mcweather.tdmixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SyntheticMapFactoryMixin", "WorldPipelineMixin", "BiomeClassifierMixin"],
+  "injectors": {"defaultRequire": 0}
+}

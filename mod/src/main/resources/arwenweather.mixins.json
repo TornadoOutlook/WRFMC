@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.mcweather.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["DrinkMixin", "FoodDataMixin", "LightningBoltInvoker", "VanillaFreezeMixin", "GlassCullMixin", "FloodStillMixin", "SpringMixin", "SpawnMixin", "SleepNoiseMixin", "FoxNoiseMixin", "SnowSinkMixin", "PowderSinkMixin", "StructureMixin"],
+  "injectors": {"defaultRequire": 1}
+}

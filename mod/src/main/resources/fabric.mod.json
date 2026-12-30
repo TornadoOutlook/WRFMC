@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "arwenweather",
+  "version": "${version}",
+  "name": "WRFMC",
+  "description": "Real-time weather for Minecraft, computed on the GPU by the ArWen weather model from the world's own terrain. Unofficial, not affiliated with the ArWen project.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.mcweather.ArwenWeather"
+    ],
+    "client": [
+      "dev.mcweather.client.ArwenWeatherClient"
+    ],
+    "modmenu": [
+      "dev.mcweather.client.ModMenuHook"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "arwenweather.mixins.json",
+    "arwenweather.td.mixins.json",
+    {
+      "config": "arwenweather.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "arwenweather.voxy.mixins.json",
+      "environment": "client"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "arwenweather:block/template_cracked_pane_noside",
+  "textures": {
+    "pane": "minecraft:block/red_stained_glass"
+  }
+}

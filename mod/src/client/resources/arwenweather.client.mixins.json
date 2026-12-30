@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.mcweather.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["LevelWeatherMixin", "WeatherEffectRendererMixin", "CloudRendererMixin", "LevelRendererMixin", "FogMixin",
+    "WaterFogMixin", "LightningBoltMixin", "LightningBoltRendererMixin", "EntityRendererBoltMixin", "ParticleAccessor", "ParticleGroupMixin", "FallingLeavesMixin", "SkyRendererMixin", "FogEdgeMixin", "WaterColorMixin", "LevelEventHandlerMixin", "CreateWorldScreenMixin", "WorldCreationUiStateMixin", "WorldTabMixin"],
+  "injectors": {"defaultRequire": 1}
+}
