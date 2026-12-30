@@ -36,7 +36,7 @@ This is an unofficial project. It is not affiliated with ArWen, Terrain Diffusio
 | System | Windows 10 or 11 with WSL2 |
 | Python | 3.11 or newer, inside WSL |
 | Minecraft | 1.21.11 with Fabric, single player |
-| Weather model | ArWen 3.0.4, exactly this version |
+| Weather model | [ArWen 3.0.4](https://github.com/recastsystems/arwen/releases/tag/v3.0.4), exactly this version |
 
 The weather model alone takes about 4 GB of graphics memory on the Light setting and 9.5 GB on Full. Minecraft and
 Terrain Diffusion need more on top. A card with 12 GB is an estimated minimum: so far the project has only been
@@ -48,7 +48,9 @@ There are two parts. The **sidecar** runs the weather model in WSL, and the **mo
 
 ### 1. The sidecar
 
-In a WSL terminal, download this project and go into its folder. Then install ArWen into a Python environment there:
+In a WSL terminal, download this project and go into its folder. Then install
+[ArWen 3.0.4](https://github.com/recastsystems/arwen/releases/tag/v3.0.4) into a Python
+environment there. The second command downloads it for you:
 
 ```bash
 python3 -m venv .venv
