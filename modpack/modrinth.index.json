@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "game": "minecraft",
-  "versionId": "1.0.0",
+  "versionId": "1.0.1",
   "name": "WRFMC",
   "summary": "Real weather for Minecraft 1.21.11, with Terrain Diffusion worlds. Needs the WRFMC sidecar.",
   "files": [

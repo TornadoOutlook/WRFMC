@@ -58,15 +58,17 @@ python3 -m venv .venv
 ```
 
 ```bash
-.venv/bin/pip install 'gpuwm[all-cu12]==3.0.4'
+.venv/bin/pip install -r requirements.txt
 ```
+
+This takes about 4 GB of disk space. `requirements.txt` holds the versions this project was tested with.
 
 ### 2. The mod
 
 **With the modpack:** download the `.mrpack` file from the releases page and open it in the Modrinth App. It installs
 WRFMC and downloads the other mods, including Terrain Diffusion, Sodium and Voxy.
 
-**By hand:** put `WRFMC-1.0.0.jar` and [Fabric API](https://modrinth.com/mod/fabric-api) into your `mods`
+**By hand:** put `WRFMC-1.0.1.jar` and [Fabric API](https://modrinth.com/mod/fabric-api) into your `mods`
 folder. [Terrain Diffusion](https://modrinth.com/mod/terrain-diffusion) is strongly recommended, because its
 realistic mountains and valleys are what the weather is made for.
 
@@ -80,7 +82,9 @@ realistic mountains and valleys are what the weather is made for.
 
 2. Start Minecraft and open a world. With Terrain Diffusion installed, you can pick the world type **ArWen**, which
    has continents, climate zones and a latitude of your choice.
-3. Wait until the chat says that the model is running. The first start in a new world takes longest.
+3. Minecraft may warn about experimental settings when you open such a world. That is normal for custom terrain.
+4. Wait until the chat says that the model is running. The very first start takes longest: the weather then stands still
+   for a few minutes while programs for your graphics card are built.
 
 | Key | Action |
 |---|---|
@@ -110,7 +114,7 @@ The weather of each world is saved in `sidecar/state` when you leave it, and con
 | `/arwen domain follow` | Lets the weather domain follow you again |
 | `/arwen body` | Shows your body temperature and what affects it |
 
-`restart` and `domain` need cheats. With cheats on, `/arwen snow`, `flood`, `hail`, `blow`, `wind` and `strike` create weather for testing.
+`restart` and `domain` need cheats. In a world open to LAN, only the host and operators can change the date, time and mode. With cheats on, `/arwen snow`, `flood`, `hail`, `blow`, `wind` and `strike` create weather for testing.
 
 ## Performance
 
@@ -132,6 +136,9 @@ connects by itself, also when the sidecar is started later.
 
 **The sidecar runs on another computer.** Start it with `--host 0.0.0.0` and add `-Darwen.host=ADDRESS` to
 Minecraft's Java arguments. The connection has no password or encryption, so only do this in a network you trust.
+
+**The weather stands still after the very first start.** Your graphics card's programs are being built. This happens
+once and took about two minutes on a fast PC. Later starts skip it.
 
 ## Building the mod
 

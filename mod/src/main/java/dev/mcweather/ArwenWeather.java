@@ -44,7 +44,7 @@ import java.util.Map;
 public class ArwenWeather implements ModInitializer {
     public static final String MOD_ID = "arwenweather";
     public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
-    public static final String VERSION = "1.0.0";
+    public static final String VERSION = "1.0.1";
     public static final int PORT = Integer.getInteger("arwen.port", 25599);
 
     public static final Block WEATHER_STATION = Blocks.register(
@@ -228,7 +228,7 @@ public class ArwenWeather implements ModInitializer {
                     c.getSource().sendSuccess(() -> Component.literal(statusLine() + w + fin + (DomainPin.on() ? " | " + DomainPin.text() : "")), false);
                     return 1;
                 }))
-                .then(Commands.literal("bench").then(Commands.argument("n", IntegerArgumentType.integer(8, 1024))
+                .then(Commands.literal("bench").requires(ArwenWeather::mayControl).then(Commands.argument("n", IntegerArgumentType.integer(8, 1024))
                         .executes(c -> {
                             int n = IntegerArgumentType.getInteger(c, "n");
                             var src = c.getSource();
@@ -237,7 +237,7 @@ public class ArwenWeather implements ModInitializer {
                             t.setDaemon(true); t.start();
                             return 1;
                         })))
-                .then(Commands.literal("tdbench").then(Commands.argument("km", IntegerArgumentType.integer(1, 400))
+                .then(Commands.literal("tdbench").requires(ArwenWeather::mayControl).then(Commands.argument("km", IntegerArgumentType.integer(1, 400))
                         .executes(c -> {
                             int km = IntegerArgumentType.getInteger(c, "km");
                             var src = c.getSource();
@@ -253,7 +253,7 @@ public class ArwenWeather implements ModInitializer {
                             t.setDaemon(true); t.start();
                             return 1;
                         })))
-                .then(Commands.literal("time").then(Commands.argument("time", StringArgumentType.greedyString())
+                .then(Commands.literal("time").requires(ArwenWeather::mayControl).then(Commands.argument("time", StringArgumentType.greedyString())
                         .suggests((c, b) -> b.suggest("sunrise").suggest("noon").suggest("sunset").suggest("midnight").suggest("14:30").buildFuture())
                         .executes(c -> {
                             int min = parseTime(StringArgumentType.getString(c, "time"));
@@ -263,7 +263,7 @@ public class ArwenWeather implements ModInitializer {
                 // the model's calendar: it sets how high and how long the sun stands. The weather is carried over
                 .then(Commands.literal("date")
                         .executes(c -> { String t = WeatherState.modelTime; c.getSource().sendSuccess(() -> Component.literal(t.isEmpty() ? "the weather model is not running yet" : "model date " + t.replace('T', ' ')), false); return 1; })
-                        .then(Commands.argument("date", StringArgumentType.greedyString())
+                        .then(Commands.argument("date", StringArgumentType.greedyString()).requires(ArwenWeather::mayControl)
                         .suggests((c, b) -> b.suggest("now").suggest("spring").suggest("summer").suggest("autumn").suggest("winter").suggest("2026-07-15").suggest("2026-07-15 14:30").buildFuture())
                         .executes(c -> {
                             String[] v = StringArgumentType.getString(c, "date").trim().split("[ T]+", 2);
@@ -284,7 +284,7 @@ public class ArwenWeather implements ModInitializer {
                         .executes(c -> wind(c.getSource(), IntegerArgumentType.getInteger(c, "ms"), 64))
                         .then(Commands.argument("radius", IntegerArgumentType.integer(16, 1024))
                                 .executes(c -> wind(c.getSource(), IntegerArgumentType.getInteger(c, "ms"), IntegerArgumentType.getInteger(c, "radius"))))))
-                .then(Commands.literal("mode").then(Commands.argument("mode", StringArgumentType.word())
+                .then(Commands.literal("mode").requires(ArwenWeather::mayControl).then(Commands.argument("mode", StringArgumentType.word())
                         .suggests((c, b) -> b.suggest("realtime").suggest("day1h").buildFuture())
                         .executes(c -> {
                             String m = StringArgumentType.getString(c, "mode");
@@ -329,6 +329,12 @@ public class ArwenWeather implements ModInitializer {
     /** The model's date; the real one while it has not said yet. */
     public static java.time.LocalDate modelDate() {
         try { return java.time.LocalDate.parse(WeatherState.modelTime.substring(0, 10)); } catch (RuntimeException e) { return java.time.LocalDate.now(); }
+    }
+
+    /** The host of a single-player world, also without cheats, and operators; not the guests of a world open to LAN. */
+    private static boolean mayControl(net.minecraft.commands.CommandSourceStack s) {
+        var p = s.getPlayer();
+        return p != null && s.getServer().isSingleplayerOwner(p.nameAndId()) || Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(s);
     }
 
     private static int clock(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c, String date, int min) {

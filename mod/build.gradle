@@ -15,9 +15,9 @@ loom {
 
 // Optional integrations, needed to compile but neither bundled nor required in the game. See README, "Building the mod".
 def modMenu = fileTree(dir: 'libs', include: 'modmenu-*.jar')
-def voxy = fileTree(dir: 'libs', include: 'voxy-*-compile.jar')
+def voxy = fileTree(dir: 'libs', include: 'voxy*-compile.jar')
 if (modMenu.isEmpty() || voxy.isEmpty())
-	throw new GradleException("mod/libs needs modmenu-*.jar and voxy-*-compile.jar, see README, \"Building the mod\"")
+	throw new GradleException("mod/libs needs modmenu-*.jar and voxy*-compile.jar, see README, \"Building the mod\"")
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
