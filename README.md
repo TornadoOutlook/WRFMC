@@ -14,6 +14,7 @@ This is an unofficial project. It is not affiliated with ArWen, Terrain Diffusio
 - [Troubleshooting](#troubleshooting)
 - [Building the mod](#building-the-mod)
 - [How it works](#how-it-works)
+- [Contributors](#contributors)
 - [Licence](#licence)
 
 ## What it does
@@ -174,6 +175,11 @@ wind, rain and temperatures.
 | `tools` | Scripts that made the sounds and textures, and that build the modpack |
 
 All sounds are synthesised and all textures drawn by the scripts in `tools`.
+
+## Contributors
+
+- [TornadoOutlook](https://github.com/TornadoOutlook): idea, direction and play testing
+- [Claude](https://github.com/claude) by Anthropic: code
 
 ## Licence
 
