@@ -26,8 +26,8 @@ FLUX_TAPER = int(os.environ.get("ARWEN_FLUX_TAPER", "24"))
 MAX_SLOPE = 0.7
 EDGE_MARGIN = TAPER + 4
 MODES = {
-    "realtime": dict(speed=1.0, dx=600.0, dts=(6.0, 5.0, 3.0), cadence=30.0),
-    "day1h": dict(speed=24.0, dx=600.0, dts=(6.0, 5.0, 3.0), cadence=30.0),
+    "realtime": dict(speed=1.0, dx=600.0, dts=(6.0, 5.0, 4.0, 3.0), cadence=30.0),
+    "day1h": dict(speed=24.0, dx=600.0, dts=(6.0, 5.0, 4.0, 3.0), cadence=30.0),     # (4 s: the longest step with 4 acoustic steps)
 }
 MAX_CR = 0.7
 ARWEN = "3.1.4"             # the version in requirements.txt: the sidecar adjusts parts of it that others may have changed
