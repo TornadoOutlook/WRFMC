@@ -34,10 +34,10 @@ This is an unofficial project. It is not affiliated with ArWen, Terrain Diffusio
 | | |
 |---|---|
 | Graphics card | NVIDIA. AMD and Intel cards do not work, because the model needs CUDA. |
-| System | Windows 10 or 11 with WSL2 |
-| Python | 3.11 or newer, inside WSL |
+| System | Windows 10 or 11 ([Installation](#installation) says where WSL2 is needed) |
+| Python | 3.12, 3.13 or 3.14, where the sidecar runs |
 | Minecraft | 1.21.11 with Fabric, single player |
-| Weather model | [ArWen 3.0.4](https://github.com/recastsystems/arwen/releases/tag/v3.0.4), exactly this version |
+| Weather model | [ArWen 3.1.4](https://github.com/recastsystems/arwen/releases/tag/v3.1.4), exactly this version |
 
 The weather model alone takes about 4 GB of graphics memory on the Light setting and 9.5 GB on Full. Minecraft and
 Terrain Diffusion need more on top. A card with 12 GB is an estimated minimum: so far the project has only been
@@ -50,7 +50,7 @@ There are two parts. The **sidecar** runs the weather model in WSL, and the **mo
 ### 1. The sidecar
 
 In a WSL terminal, download this project and go into its folder. Then install
-[ArWen 3.0.4](https://github.com/recastsystems/arwen/releases/tag/v3.0.4) into a Python
+[ArWen 3.1.4](https://github.com/recastsystems/arwen/releases/tag/v3.1.4) into a Python
 environment there. The second command downloads it for you:
 
 ```bash
@@ -132,7 +132,7 @@ Changes on the Climate and Model tabs take effect with **Apply**.
 connects by itself, also when the sidecar is started later.
 
 **The sidecar stops with an error about `gpuwm`.** Check the version with `.venv/bin/pip show gpuwm`. It has to be
-3.0.4, because the sidecar adjusts parts of ArWen that other versions may have changed.
+3.1.4, because the sidecar adjusts parts of ArWen that other versions may have changed.
 
 **The sidecar runs on another computer.** Start it with `--host 0.0.0.0` and add `-Darwen.host=ADDRESS` to
 Minecraft's Java arguments. The connection has no password or encryption, so only do this in a network you trust.

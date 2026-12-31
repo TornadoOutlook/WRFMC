@@ -30,6 +30,7 @@ MODES = {
     "day1h": dict(speed=24.0, dx=600.0, dts=(6.0, 5.0, 3.0), cadence=30.0),
 }
 MAX_CR = 0.7
+ARWEN = "3.1.4"             # the version in requirements.txt: the sidecar adjusts parts of it that others may have changed
 
 
 CR_BUILD, CR_RUN = 1.2, 1.4
@@ -1386,20 +1387,10 @@ class Session:
         log(f"new weather scenario {self.scen}")
 
     def _install_fixes(self):
-        if not self.args.full_digest:   # relocation audit hashes every field on host (~0.6 s/move)
-            import gpuwm.ensemble.state_sha as _sha
-            _sha.live_state_sha256 = lambda st: "cheap:%d" % id(st)
-        from gpuwm.eclipse_windows import EclipseRadiation
-        EclipseRadiation.for_run = classmethod(lambda cls, cfg, radiation: None)
-        # Shin-Hong NaN check without a blocking readback every step (raises one step late).
         import fastpatch
-        fastpatch.shinhong_deferred()
-        # Per-step health ledger: async poll instead of a blocking drain (gpuwm's documented intent).
-        fastpatch.step_ledger_poll()
         if not self.args.stock_waits:
             fastpatch.late_guards()
             fastpatch.no_flux_sums()
-            if not fastpatch.tke_floor(): log("speed patch: the Shin-Hong entry check looks different in this ArWen, left as it is")
         if not self.args.stock_surface:
             got = fastpatch.surface_fixes()
             if got: log("surface fixes: " + ", ".join(got))
@@ -1736,7 +1727,7 @@ class Session:
                     damp_opt=3, zdamp=5000.0, dampcoef=0.2, emdiv=0.01,
                     w_damping=1, epssm=0.5,
                     specified=False, terrain_opt=1, time_step_sound=self.args.sound or sound_steps(dt, dx), hailcast_opt=0, km_opt=4, diff_opt=1,
-                    mix_full_fields=True, grid_id=1)
+                    mix_full_fields=True, grid_id=1, ra_sw_eclipse=0)
         if self.args.open_edges:
             opts.update(specified=True, spec_bdy_width=10, relax_zone=9, spec_exp=0.0, relax_w=True, relax_timescale_s=0.0)
         rrun = RunConfig(**opts); validate_run_config(rrun)
@@ -3138,7 +3129,19 @@ class Session:
 VOL_N, VOL_A, VOL_C, VOL_LWC_MAX = 64, 100.0, 2.1, 3.0   # cloud volume: levels, z = a k + c k^2 (m), lwc scale
 
 
+def check_arwen():
+    from importlib.metadata import PackageNotFoundError, version
+    try:
+        have = version("gpuwm")
+    except PackageNotFoundError:
+        have = "none"
+    if have != ARWEN:
+        sys.exit(f"This sidecar needs ArWen {ARWEN}, found {have}. Run this in the project folder, then start it again:\n"
+                 f"  {sys.executable} -m pip install -r requirements.txt")
+
+
 def main():
+    check_arwen()
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1"); ap.add_argument("--port", type=int, default=25599)
     ap.add_argument("--no-fine-nest", action="store_true", help="nest uses the parent's interpolated terrain")
@@ -3153,7 +3156,6 @@ def main():
                     help="no outer synoptic model (fixed world wind profile, no airmass changes)")
     ap.add_argument("--state-dir", default="", help="where the outer model's state is kept (default sidecar/state)")
     ap.add_argument("--full-terrain", action="store_true", help="Terrain Diffusion worlds: wait for the 30 m detail of the whole domain before the model starts")
-    ap.add_argument("--full-digest", action="store_true", help="keep ArWen's full SHA relocation audit")
     ap.add_argument("--once", action="store_true", help="exit after the first client")
     ap.add_argument("--periodic-edges", dest="open_edges", action="store_false",
                     help="wrap the root round instead of feeding its edges from the outer model")
@@ -3167,7 +3169,7 @@ def main():
     ap.add_argument("--diag-s", type=float, default=120.0, help="wall seconds between diagnostic log lines (each waits for the GPU some 60 times)")
     ap.add_argument("--sound", type=int, default=0, help="acoustic steps per model step (0 = as many as the step needs)")
     ap.add_argument("--hist", type=float, default=300.0, help="model seconds between ArWen's own (unused) history frames")
-    ap.add_argument("--stock-surface", action="store_true", help="leave the freezing-rain heat and the calm sunny exchange of Noah / MM5 as they are")
+    ap.add_argument("--stock-surface", action="store_true", help="leave the calm sunny exchange of the MM5 surface layer as it is")
     ap.add_argument("--stock-waits", action="store_true", help="testing: ArWen's blocking checks")
     ap.add_argument("--radt", type=float, default=2.0, help="model minutes between radiation updates (the ArWen profile has 12)")
     ap.add_argument("--metrics", default="", help="CSV path: one row of realism metrics per diag line (testing)")

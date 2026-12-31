@@ -1,6 +1,6 @@
-# ArWen 3.0.4 and the library versions this project was tested with
-gpuwm[all-cu12]==3.0.4
-cupy-cuda12x==14.2.0
+# ArWen 3.1.4 and the library versions this project was tested with
+gpuwm[all-cu12]==3.1.4
+cupy-cuda12x==14.3.0
 cuda-toolkit==12.9.2.0
 cuda-pathfinder==1.9.1
 numpy==2.5.5
