@@ -4,7 +4,7 @@ import json, os, sys, time
 from datetime import datetime
 
 if __name__ == "__main__":
-    os.nice(10)
+    if hasattr(os, "nice"): os.nice(10)         # Windows has none: sidecar.py starts this with a low priority there
     from coupling import SynopticDriver
     a = json.loads(sys.argv[1]); d = datetime.fromisoformat(a["date"]); kw = a["kw"]
     if kw.get("sliders"): kw["sliders"] = tuple(kw["sliders"])
