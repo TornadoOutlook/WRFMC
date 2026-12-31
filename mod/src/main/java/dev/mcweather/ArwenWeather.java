@@ -44,7 +44,7 @@ import java.util.Map;
 public class ArwenWeather implements ModInitializer {
     public static final String MOD_ID = "arwenweather";
     public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
-    public static final String VERSION = "1.0.1";
+    public static final String VERSION = "1.0.2";
     public static final int PORT = Integer.getInteger("arwen.port", 25599);
 
     public static final Block WEATHER_STATION = Blocks.register(

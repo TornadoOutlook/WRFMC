@@ -68,7 +68,7 @@ This takes about 4 GB of disk space. `requirements.txt` holds the versions this 
 **With the modpack:** download the `.mrpack` file from the releases page and open it in the Modrinth App. It installs
 WRFMC and downloads the other mods, including Terrain Diffusion, Sodium and Voxy.
 
-**By hand:** put `WRFMC-1.0.1.jar` and [Fabric API](https://modrinth.com/mod/fabric-api) into your `mods`
+**By hand:** put `WRFMC-1.0.2.jar` and [Fabric API](https://modrinth.com/mod/fabric-api) into your `mods`
 folder. [Terrain Diffusion](https://modrinth.com/mod/terrain-diffusion) is strongly recommended, because its
 realistic mountains and valleys are what the weather is made for.
 
@@ -121,7 +121,7 @@ The weather of each world is saved in `sidecar/state` when you leave it, and con
 If the weather falls behind (`F7`), try these in the settings, in this order:
 
 1. **Model → Weather quality:** Balanced or Light.
-2. **Clouds & sky → Cloud resolution:** Low or Very low.
+2. **Clouds & sky → Cloud resolution:** Very low (the default is Low, 35%).
 3. **Model → Outer and inner domain:** smaller.
 
 Changes on the Climate and Model tabs take effect with **Apply**.

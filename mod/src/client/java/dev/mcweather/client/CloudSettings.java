@@ -19,7 +19,7 @@ public final class CloudSettings {
     public static final float[] SCALES = {1.0f, 0.75f, 0.5f, 0.35f, 0.25f};
     public static final String[] NAMES = {"Full", "High (75%)", "Medium (50%)", "Low (35%)", "Very low (25%)"};
 
-    public static volatile float cloudScale = 1.0f;
+    public static volatile float cloudScale = 0.35f;
     /**
      * Cloud view distance in blocks. Near clouds keep 8-block detail at any reach; beyond 2 000 blocks coarser rings
      * are added (VolClouds levels), so a longer reach costs some build time and GPU work far out.
@@ -83,7 +83,7 @@ public final class CloudSettings {
         Properties p = new Properties();
         try (Reader r = Files.newBufferedReader(f)) {
             p.load(r);
-            float s = Float.parseFloat(p.getProperty("cloudResolution", "1.0"));
+            float s = Float.parseFloat(p.getProperty("cloudResolution", "0.35"));
             cloudScale = Math.max(0.25f, Math.min(1.0f, s));
             String d = p.getProperty("cloudDistance");
             int dist = d != null ? Integer.parseInt(d.trim())
