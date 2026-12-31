@@ -1387,6 +1387,8 @@ class Session:
         log(f"new weather scenario {self.scen}")
 
     def _install_fixes(self):
+        # ArWen's own commands turn its fast kernels on this way; a program that calls the model directly has to ask
+        os.environ.setdefault("GPUWM_FAST_DEFAULTS", "1")
         import fastpatch
         if not self.args.stock_waits:
             fastpatch.late_guards()
