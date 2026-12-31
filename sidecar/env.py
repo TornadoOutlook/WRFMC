@@ -14,7 +14,7 @@ KEYS = dict(temp=(0.0, -15.0, 15.0),       # K, surface, sea and air column
             lat=(45.0, 30.0, 65.0),
             land=(0.0, 0.0, 1.0),
             outer=(256.0, 160.0, 352.0),
-            quality=(0.0, 0.0, 2.0),
+            quality=(-1.0, -1.0, 4.0),     # see QUALITY; -1: what the graphics card has room for
             inner=(255.0, 150.0, 360.0))
 SIZE_KEYS = ("outer", "inner", "quality", "land")
 INNER_ROOM = 2 * 20 + 32
@@ -40,17 +40,59 @@ def parse(d):
     return out
 
 
-GRIDS = {0: (352, 360, 60), 1: (160, 150, 40), 2: (128, 120, 40)}
+QUALITY = {0: "Full", 1: "Balanced", 2: "Light", 3: "Compact", 4: "Small"}
+GRIDS = {0: (352, 360, 60), 1: (160, 150, 40), 2: (128, 120, 40), 3: (144, 144, 40), 4: (112, 114, 40)}
 LIGHT = dict(dx=1200.0, dts=(12.0, 9.0, 6.0), cadence=36.0)
+COMPACT = dict(dx=900.0, dts=(6.0, 5.0, 4.0), cadence=30.0)
+STEPS = {2: LIGHT, 3: COMPACT, 4: COMPACT}
+FINEST_FIRST = (0, 1, 3, 4, 2)
+AUTO = ((20.0, 0), (9.5, 1), (7.5, 3), (0.0, 4))        # GB of graphics memory a card has, the quality it starts with
+AUTO_SLOW = ((14.5, 0),) + AUTO[1:]                     # the same at the speed of real life, where a 16 GB card holds Full
 
 
-def grid(e):
-    """Outer cells, inner cells and levels of parsed settings."""
-    o, i, nz = GRIDS[int(e["quality"])]
-    if e["quality"] == 2:
+def grid(e, q):
+    """Outer cells, inner cells and levels of parsed settings in quality q."""
+    o, i, nz = GRIDS[q]
+    if q == 2:
         return o, min(max(int(e["inner"] / 2) // 15 * 15, 90), i), nz
+    if q > 2:
+        return o, i, nz
     o = min(int(e["outer"]), o)
     return o, min(int(e["inner"]), i, 3 * (o - INNER_ROOM) // 15 * 15), nz
+
+
+def need_gb(e, q):
+    """Graphics memory a quality takes at its highest, with the programs and CUDA itself (a line through measured runs
+    of 1 to 15 million cells)."""
+    o, i, nz = grid(e, q)
+    return 1.2 + 0.87e-6 * (o * o + i * i) * nz
+
+
+def share_gb(total):
+    """What the weather may take of a card with total GB, so that the game keeps the rest. (Full takes up to 2.5 GB more
+    after a teleport than need_gb says.)"""
+    return float(np.interp(total, (6.0, 8.0, 10.0, 12.0, 16.0, 24.0, 32.0), (2.3, 3.8, 5.0, 6.5, 11.5, 15.0, 20.0)))
+
+
+def least_gb(e):
+    """Graphics memory that has to be free for the smallest quality to run at all."""
+    return min(need_gb(e, n) for n in QUALITY) + 0.6
+
+
+def choose(e, total, free, without=(), realtime=False):
+    """The quality to run on a card with total GB, free GB of them free; the graphics memory it may take (GB); and why.
+    without: the qualities that turned out too much for the card."""
+    q = int(e["quality"]); share = share_gb(total)
+    if q >= 0 and q not in without and need_gb(e, q) <= free - 0.3:
+        return q, min(max(share, 1.25 * need_gb(e, q)), free - 0.3), ""
+    first = FINEST_FIRST.index(next(k for gb, k in (AUTO_SLOW if realtime else AUTO) if total >= gb))
+    left = FINEST_FIRST[max(first, FINEST_FIRST.index(q) if q >= 0 else 0):]
+    left = [n for n in left if n not in without] or left[-1:]
+    room = min(share, free - 0.7)
+    k = next((n for n in left if need_gb(e, n) <= room), min(left, key=lambda n: need_gb(e, n)))
+    if q < 0:
+        return k, room, f"the card has {np.ceil(total - 0.05):.0f} GB, {free:.1f} GB of them free"
+    return k, room, f"{QUALITY[q]} needs about {need_gb(e, q):.1f} GB of graphics memory, the card has room for {free - 0.3:.1f} GB"
 
 
 def same_but_size(a, b):

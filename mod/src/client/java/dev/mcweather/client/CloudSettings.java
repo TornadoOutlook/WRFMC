@@ -58,7 +58,7 @@ public final class CloudSettings {
             new Env("lat", 45, 30, 65, 1),
             new Env("outer", 256, 160, 352, 16), new Env("inner", 255, 150, 360, 15),   // grid cells per side (600 / 200 m)
             new Env("land", 0, 0, 1, 1),
-            new Env("quality", 0, 0, 2, 1)};
+            new Env("quality", -1, -1, 4, 1)};       // -1: what the graphics card has room for
     /** Names of other mods' shortcuts that {@link MapKey} has moved. */
     static final java.util.Set<String> movedKeys = new java.util.TreeSet<>();
     public static final double[] env = new double[ENV.length];
@@ -113,6 +113,8 @@ public final class CloudSettings {
             exportEvery = Math.max(0, Integer.parseInt(p.getProperty("exportEveryModelSeconds", "300").trim()));
             for (int i = 0; i < ENV.length; i++) {
                 double v = Double.parseDouble(p.getProperty("env." + ENV[i].key(), Double.toString(ENV[i].neutral())));
+                // up to 1.0.2 Full was also what stood here when nobody had chosen anything
+                if (v == 0 && ENV[i].key().equals("quality") && !p.containsKey("qualityAuto")) v = ENV[i].neutral();
                 if (Double.isFinite(v)) env[i] = Math.max(ENV[i].lo(), Math.min(ENV[i].hi(), v));
             }
             sunLat();
@@ -149,6 +151,7 @@ public final class CloudSettings {
         p.setProperty("strikeDamage", Boolean.toString(dev.mcweather.strike.StrikeDamage.enabled));
         p.setProperty("exportEveryModelSeconds", Integer.toString(exportEvery));
         for (int i = 0; i < ENV.length; i++) p.setProperty("env." + ENV[i].key(), Double.toString(env[i]));
+        p.setProperty("qualityAuto", "known");
         try (Writer w = Files.newBufferedWriter(file())) {
             p.store(w, "ArWen Weather client settings. cloudResolution: fraction of the window the clouds are drawn at (1.0, 0.75, 0.5, 0.35, 0.25)");
         } catch (Exception e) { ArwenWeather.LOG.warn("writing {}", file(), e); }

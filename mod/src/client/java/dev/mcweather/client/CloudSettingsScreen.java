@@ -117,7 +117,7 @@ public class CloudSettingsScreen extends Screen {
     /** Cost of the weather model; like the sliders it takes effect with Apply. */
     private void quality(int i, int x, int y, int h) {
         addRenderableWidget(CycleButton.<Integer>builder(q -> Component.translatable("arwenweather.settings.env.quality." + q), (Integer) (int) Math.round(edit[i]))
-                .withValues(0, 1, 2)
+                .withValues(-1, 0, 1, 3, 4, 2)
                 .withTooltip(q -> net.minecraft.client.gui.components.Tooltip.create(Component.translatable("arwenweather.settings.env.quality.tip." + q)))
                 .create(x, y, 308, h, Component.translatable("arwenweather.settings.env.quality"),
                         (b, q) -> { edit[i] = q; if (apply != null) apply.active = changed(); }));
