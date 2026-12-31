@@ -2,10 +2,15 @@
 (default 127.0.0.1:25599). The mod sends HELLO, its position about once a second, and terrain on request. The
 sidecar builds a coarse outer and a fine inner domain over that terrain, runs them at the chosen speed and
 streams TIME and FIELDS back."""
-import argparse, collections, fcntl, gc, json, os, queue, socket, sys, threading, time, traceback
+import argparse, collections, errno, gc, json, os, queue, socket, sys, threading, time, traceback
 from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 import numpy as np
+try:
+    import fcntl
+except ImportError:         # Windows
+    import msvcrt
+    fcntl = None
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from protocol import (Conn, decode_json, decode_binary, HELLO, TERRAIN_REQ, TERRAIN, PLAYER, TIME, FIELDS,
@@ -49,6 +54,31 @@ def pick_dt(m, u, v, failed=False, cr=0.0):
 
 
 LOCK_PATH = os.path.expanduser(os.environ.get("ARWEN_WEATHER_LOCK", "~/.cache/arwen-weather/gpu.lock"))
+
+
+def try_lock(f):
+    """Takes the lock on an open file without waiting; False while another process holds it."""
+    try:
+        if fcntl:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        else:               # Windows locks a byte range from the file position on
+            os.lseek(f.fileno(), 0, os.SEEK_SET); msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        return True
+    except OSError as e:
+        if e.errno not in (errno.EAGAIN, errno.EACCES, errno.EDEADLK): raise
+        return False
+
+
+def unlock(f):
+    try:
+        if fcntl:
+            fcntl.flock(f, fcntl.LOCK_UN)
+        else:
+            os.lseek(f.fileno(), 0, os.SEEK_SET); msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+    except OSError:         # Windows: the lock was not held (the game left while this waited for it)
+        pass
+
+
 G = 9.81
 RUN_S = 3600.0 * 24 * 400
 
@@ -821,17 +851,14 @@ class Session:
         os.makedirs(os.path.dirname(LOCK_PATH), exist_ok=True)
         self.lock_fd = open(LOCK_PATH, "a")
         told = False
-        while True:
-            try:
-                fcntl.flock(self.lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB); return
-            except BlockingIOError:
-                if not told:
-                    self.status("waiting_for_gpu"); told = True
-                time.sleep(1.0); self.check()
+        while not try_lock(self.lock_fd):
+            if not told:
+                self.status("waiting_for_gpu"); told = True
+            time.sleep(1.0); self.check()
 
     def release_lock(self):
         if self.lock_fd:
-            fcntl.flock(self.lock_fd, fcntl.LOCK_UN); self.lock_fd.close(); self.lock_fd = None
+            unlock(self.lock_fd); self.lock_fd.close(); self.lock_fd = None
 
     # Terrain
     CH = 32
@@ -1345,7 +1372,8 @@ class Session:
             d, lat = self._date_now(), self.env_built["lat"]; scen = self._any_scenario(); a, kw = self._syn_args(lat, scen)
             keep.append(dict(scen=scen, lat=lat, doy=d.timetuple().tm_yday, path=a[1], proc=subprocess.Popen(
                 [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "prespin.py"), json.dumps(dict(args=a, kw=kw, date=d.isoformat()))],
-                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0))))      # Windows; elsewhere os.nice in prespin.py
         ids = [n["scen"] for n in keep]
         if ids != self._noted:
             with open(note + ".tmp", "w") as f: json.dump([{k: v for k, v in n.items() if k != "proc"} for n in keep], f)
@@ -3173,12 +3201,20 @@ def main():
     ap.add_argument("--metrics", default="", help="CSV path: one row of realism metrics per diag line (testing)")
     ap.add_argument("--terrain-dir", default="", help="cache TERRAIN replies here, keyed by seed and region (testing)")
     args = ap.parse_args()
+    for out in (sys.stdout, sys.stderr):        # a world's name can hold letters a Windows code page lacks
+        if hasattr(out, "reconfigure"): out.reconfigure(encoding="utf-8", errors="replace")
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    # On Windows SO_REUSEADDR lets a second program take a port that is in use
+    srv.setsockopt(socket.SOL_SOCKET, getattr(socket, "SO_EXCLUSIVEADDRUSE", socket.SO_REUSEADDR), 1)
     srv.bind((args.host, args.port)); srv.listen(1)
+    srv.settimeout(1.0)     # Ctrl+C does not interrupt a waiting accept() on Windows; accepted sockets still block
     log(f"listening on {args.host}:{args.port}")
     while True:
-        sock, addr = srv.accept(); log("client", addr)
+        try:
+            sock, addr = srv.accept()
+        except TimeoutError:
+            continue
+        log("client", addr)
         s = None
         try:
             s = Session(Conn(sock), args); s.run()

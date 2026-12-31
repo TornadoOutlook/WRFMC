@@ -1,7 +1,7 @@
 """Couples the large-scale model (synoptic.py) to the local ArWen domains: turns its fields at the player into
 vertical profiles of wind, temperature and humidity, and feeds the outer edges."""
 import copy
-import os, threading, time
+import io, os, threading, time
 from datetime import datetime
 
 import numpy as np
@@ -391,7 +391,7 @@ class SynopticDriver:
         m = Synoptic(n=256, seed=self.seed & 0xFFFFFFFF, belt=(self.lat, self.off[1]) if self.use_land else None, doy=self._doy(), ground=(lambda n, doy: self._ground_forcing(n, doy)) if self.use_land and self.terrain_land else None, **env.outer_params(self.lat, self.use_land))
         try:
             if self.path and os.path.exists(self.path):
-                d = np.load(self.path, allow_pickle=False)
+                with open(self.path, "rb") as f: d = np.load(io.BytesIO(f.read()), allow_pickle=False)     # Windows cannot replace an open file: save() below
                 if "version" in d.files and int(d["version"]) == self._version() and m.load(d):
                     if "past_t" in d.files:
                         self.past = [(float(t), q) for t, q in zip(d["past_t"], d["past_q"])]

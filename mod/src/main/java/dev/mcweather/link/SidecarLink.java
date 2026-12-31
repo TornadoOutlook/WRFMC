@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** TCP client to the ArWen sidecar (WSL forwards localhost). Reconnects every few seconds until stopped. */
+/** TCP client to the ArWen sidecar (in Windows, or in WSL, which forwards localhost). Reconnects every few seconds until stopped. */
 public final class SidecarLink {
     private final MinecraftServer server;
     private final String host;
@@ -95,7 +95,7 @@ public final class SidecarLink {
                 ArwenWeather.LOG.error("ArWen link error", e);
             } finally {
                 out = null; socket = null;
-                if (running) WeatherState.status = "not connected (start the sidecar in WSL)";
+                if (running) WeatherState.status = "not connected (start the sidecar)";
             }
             if (!running) break;
             try { Thread.sleep(backoff); } catch (InterruptedException e) { break; }

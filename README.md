@@ -34,8 +34,8 @@ This is an unofficial project. It is not affiliated with ArWen, Terrain Diffusio
 | | |
 |---|---|
 | Graphics card | NVIDIA. AMD and Intel cards do not work, because the model needs CUDA. |
-| System | Windows 10 or 11 with WSL2 |
-| Python | 3.11 or newer, inside WSL |
+| System | Windows 10 or 11 ([Installation](#installation) says where WSL2 is needed) |
+| Python | 3.12, 3.13 or 3.14, where the sidecar runs |
 | Minecraft | 1.21.11 with Fabric, single player |
 | Weather model | [ArWen 3.0.4](https://github.com/recastsystems/arwen/releases/tag/v3.0.4), exactly this version |
 
@@ -45,9 +45,21 @@ tested on an RTX 5090.
 
 ## Installation
 
-There are two parts. The **sidecar** runs the weather model in WSL, and the **mod** shows the weather in Minecraft.
+There are two parts. The **sidecar** runs the weather model, in Windows itself or in WSL, and the **mod** shows the weather
+in Minecraft.
 
 ### 1. The sidecar
+
+#### In Windows, without WSL
+
+Install Python from [python.org](https://www.python.org/downloads/), download this project, unpack it and
+double-click `install-sidecar.bat`. It puts ArWen and NVIDIA's libraries into the folder `.venv` beside it. Then go on
+with the mod. Windows may warn of a file from the internet ("Windows protected your PC"): choose *More info*, then
+*Run anyway*.
+
+This way is new and was tested on one PC (Windows 11, RTX 3080), without Minecraft: please report how it goes.
+
+#### With WSL2
 
 In a WSL terminal, download this project and go into its folder. Then install
 [ArWen 3.0.4](https://github.com/recastsystems/arwen/releases/tag/v3.0.4) into a Python
@@ -74,7 +86,7 @@ realistic mountains and valleys are what the weather is made for.
 
 ## Playing
 
-1. Start the sidecar and leave the terminal open:
+1. Start the sidecar and leave its window open. In Windows, double-click `run-sidecar.bat`; in WSL:
 
    ```bash
    ./run-sidecar.sh
