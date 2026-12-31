@@ -2035,8 +2035,24 @@ class Session:
         h.append(dt)
         return float("inf") if len(h) < 20 else 1.15 * sorted(h)[len(h) // 20]
 
+    def _card_time(self):
+        """Seconds the card worked on the step before this one. Python runs ahead of the card, so its own clock does not tell;
+        this also keeps it from running ahead by more than one step."""
+        import cupy as cp
+        if self._marks_of is not self.runner:
+            self._marks = []; self._marks_of = self.runner; self._begun = None
+        if self._begun is not None:
+            end = cp.cuda.Event(block=True); end.record(); self._marks.append((self._begun, end))
+        if len(self._marks) < 2:
+            return 0.0
+        a, b = self._marks.pop(0); b.synchronize()
+        return cp.cuda.get_elapsed_time(a, b) / 1e3
+
+    _marks_of = None
+
     def _progress(self, model_elapsed_seconds=0.0, outer_step=0, **_):
         import cupy as cp
+        card = self._card_time()
         t_in = time.perf_counter()
         prof = self.prof
         prof["step"] += t_in - prof["out"]
@@ -2092,8 +2108,7 @@ class Session:
         if now > target + 5.0:
             self.wall_anchor, self.model_anchor = now, self.elapsed
         self.rt_hist.append((now, self.elapsed))
-        busy0 = min(t_in - prof["out"], 2.0); t_ex = 0.0; loop0 = time.perf_counter()
-        own = min(busy0, self._step_alone(busy0))
+        t_ex = 0.0; own = min(card, 2.0, self._step_alone(card)) if card else 0.0
         while True:
             now = time.perf_counter()
             if now - self.last_time >= 0.5:
@@ -2105,12 +2120,13 @@ class Session:
                 self._export(); self.last_export = now; q = time.perf_counter() - now
                 prof["export"] += q; t_ex += q
             duty = min(max(self.args.gpu_duty, 0.1), 1.0)
-            rest = min(own * (1.0 - duty) / duty, 3.0) - (time.perf_counter() - loop0)
+            rest = min(own / duty, 5.0) - (time.perf_counter() - prof["out"]) if duty < 1.0 else 0.0
             rem = max(target - time.perf_counter(), rest)
             if rem <= 0 or self.closed or self.rebuild_reason or self.mode_request:
                 break
             t_s = time.perf_counter(); time.sleep(min(0.05, rem)); prof["sleep"] += time.perf_counter() - t_s
         prof["out"] = time.perf_counter()
+        self._begun = cp.cuda.Event(block=True); self._begun.record()
 
     def _edge_flux_fix(self, W):
         import cupy as cp

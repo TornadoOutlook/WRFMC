@@ -126,6 +126,9 @@ If the weather falls behind (`F7`), try these in the settings, in this order:
 
 Changes on the Climate and Model tabs take effect with **Apply**.
 
+The weather takes at most 60 % of the graphics card's time, the game gets the rest. Another share can be set when the sidecar
+is started, for example 80 % with `./run-sidecar.sh --gpu-duty 0.8`.
+
 ## Troubleshooting
 
 **The game has no ArWen weather.** Check that the sidecar is running and says `listening on 127.0.0.1:25599`. The mod
