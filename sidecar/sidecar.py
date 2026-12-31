@@ -54,10 +54,10 @@ G = 9.81
 RUN_S = 3600.0 * 24 * 400
 
 
-def set_size(e):
+def set_size(e, q):
     """Root and nest cells per side for the next build (Model tab: outer and inner domain)."""
     global NP, NC, NZ
-    NP, NC, NZ = env.grid(e)
+    NP, NC, NZ = env.grid(e, q)
 
 
 LIGHT_RADT = 6.0        # model minutes between radiation updates in light quality
@@ -71,6 +71,27 @@ def radiation_batches(narrow):
     if not _WIDE:
         _WIDE.append(rl.RRTMGLegacyRadiation.WIDE_CHUNK_FACTORS)
     rl.RRTMGLegacyRadiation.WIDE_CHUNK_FACTORS = () if narrow else _WIDE[0]
+
+
+def card_memory():
+    """Free and total bytes of the graphics card. In Windows CUDA does not count what the game and the desktop hold, so the
+    driver is asked too (NVML, the numbers of nvidia-smi)."""
+    import ctypes
+    import cupy as cp
+    try:
+        free, total = cp.cuda.runtime.memGetInfo()
+    except cp.cuda.runtime.CUDARuntimeError as e:       # so full that CUDA itself does not start
+        if "out of memory" not in str(e): raise
+        return 0, 0
+    try:
+        nvml = ctypes.CDLL("nvml.dll" if os.name == "nt" else "libnvidia-ml.so.1")
+        card, m = ctypes.c_void_p(), (ctypes.c_ulonglong * 3)()         # m: total, free, used
+        if not (nvml.nvmlInit_v2() or nvml.nvmlDeviceGetHandleByPciBusId_v2(cp.cuda.Device().pci_bus_id.encode(), ctypes.byref(card))
+                or nvml.nvmlDeviceGetMemoryInfo(card, m)):
+            free = min(free, m[1])
+    except (OSError, AttributeError):       # no NVML here
+        pass
+    return free, total
 
 
 class Later:
@@ -834,6 +855,90 @@ class Session:
         if self.lock_fd:
             fcntl.flock(self.lock_fd, fcntl.LOCK_UN); self.lock_fd.close(); self.lock_fd = None
 
+    quality = 0; too_much = None; short = False; said = None
+    no_room = frozenset(); ask_gb = 0.0     # what found no room, and what has to be free before the smallest is tried again
+    look_s = 15.0                           # seconds between two looks whether there is room
+
+    def _speed_file(self):
+        """What was too slow on this card: {card, mode, share of the card, ArWen: quality}. It outlives the sidecar."""
+        import cupy as cp
+        name = cp.cuda.runtime.getDeviceProperties(cp.cuda.runtime.getDevice())["name"].decode()
+        fn = os.path.join(self.state_dir, "too_slow.json")
+        try:
+            with open(fn) as f: d = json.load(f)
+        except (OSError, ValueError):
+            d = {}
+        return fn, d if isinstance(d, dict) else {}, f"{name}, {self.mode}, {self.args.gpu_duty:g}, ArWen {ARWEN}"
+
+    def _too_slow(self, q=None):
+        """The qualities that cannot keep up here: q and all finer ones (None: as noted before; -1: forget it)."""
+        fn, d, key = self._speed_file()
+        if q is not None and d.get(key, -1) != q:
+            d[key] = q
+            if q < 0: del d[key]
+            os.makedirs(self.state_dir, exist_ok=True)
+            with open(fn, "w") as f: json.dump(d, f)
+        q = d.get(key, -1)
+        return frozenset(env.FINEST_FIRST[:env.FINEST_FIRST.index(q) + 1]) if q in env.FINEST_FIRST[:-1] else frozenset()
+
+    def _choose_quality(self, why=""):
+        """The grid of the next build: the quality set in the game as far as the card has room for it, else a smaller one."""
+        import cupy as cp
+        pool = cp.get_default_memory_pool(); free, total = card_memory(); gb = 2.0 ** 30
+        have, need = (free + pool.total_bytes()) / gb, max(env.least_gb(self.env_built), self.ask_gb)
+        self.short = have < need
+        if self.short:
+            self.said = None
+            self.status(f"the weather waits: the graphics card has only {have:.1f} GB free, the smallest quality needs {need:.1f} GB. "
+                        "Close other programs that use the card")
+            return
+        slow = self._too_slow() if self.env_built["quality"] < 0 else frozenset()
+        self.quality, room, because = env.choose(self.env_built, total / gb, have, self.no_room | slow, self.mode == "realtime")
+        set_size(self.env_built, self.quality); self._front_seam = None
+        pool.set_limit(size=int(max(room - 0.55, 0.5) * gb))        # CUDA and its programs lie outside the pool
+        log(f"domains: outer {NP} x {NP} cells, inner {NC} x {NC} cells, {NZ} levels, quality {env.QUALITY[self.quality]}, "
+            f"at most {room:.1f} GB of graphics memory")
+        said, self.said = self.said, (self.env_built["quality"], self.quality)
+        if why or because and said != self.said:
+            self.status(f"weather quality {env.QUALITY[self.quality]}: {why or because}")       # (a line in the chat)
+
+    def _lighter(self):
+        """The next quality down from what turned out too much for the card. Nothing smaller left: it waits for room."""
+        was, (why, slow), self.too_much = self.quality, self.too_much, None
+        if slow:
+            self._too_slow(was)
+        else:
+            e = self.env_built; self.no_room |= {k for k in env.QUALITY if env.need_gb(e, k) >= env.need_gb(e, was)}
+            if not set(env.QUALITY) - self.no_room - (self._too_slow() if e["quality"] < 0 else frozenset()):
+                import cupy as cp
+                self.ask_gb = (card_memory()[0] + cp.get_default_memory_pool().total_bytes()) / 2.0 ** 30 + 0.3
+                self.look_s = min(2.0 * self.look_s, 120.0)     # (every try is some lines in the chat)
+        self._choose_quality(f"{env.QUALITY[was]} {why}")
+
+    def _wait_for_room(self):
+        """Looks every look_s seconds whether the card has room for the smallest quality; back at once when the player changes something."""
+        import cupy as cp
+        need = max(env.least_gb(self.env_built), self.ask_gb) * 2.0 ** 30; look = time.monotonic() + self.look_s
+        while self.env == self.env_built and not (self.mode_request or self.scen_request is not None):
+            self.check(); time.sleep(0.25)
+            if time.monotonic() < look: continue
+            look = time.monotonic() + self.look_s
+            if card_memory()[0] + cp.get_default_memory_pool().total_bytes() >= need:
+                self.no_room = frozenset(); self._choose_quality(); return
+
+    def _keep_up(self, now):
+        """Auto: one quality down when the model stays far behind its clock (F7 shows the speed) for two minutes."""
+        t, el, slow = self._pace
+        if now < t or self.env_built["quality"] >= 0 or self.quality == env.FINEST_FIRST[-1]:
+            return
+        if self.elapsed < 300.0:        # it has only just begun, or waits for the compiler
+            self._pace = (now + 30.0, None, 0); return
+        speed = MODES[self.mode]["speed"]; rate = speed if el is None else (self.elapsed - el) / (now - t + 60.0)
+        slow = slow + 1 if rate < 0.6 * speed else 0; self._pace = (now + 60.0, self.elapsed, slow)
+        if slow == 2:
+            self.too_much = f"ran at {rate:.0f} instead of {speed:.0f} times real time", True
+            raise Rebuild(f"{env.QUALITY[self.quality]} is too slow on this card", carry=True)
+
     # Terrain
     CH = 32
 
@@ -1059,6 +1164,7 @@ class Session:
                 clock0 = self.clock_start + timedelta(seconds=self.model_total); slept = False
                 if self.mode_request:
                     self.mode = self.mode_request; self.mode_request = None; self.failed = False
+                    if self.env_built is not None and self.env_built["quality"] < 0: self._choose_quality()
                     if self.mode == "realtime":
                         if not self.clock_set:
                             self.clock_start = datetime.now().replace(microsecond=0); self.model_total = 0.0
@@ -1083,14 +1189,17 @@ class Session:
                     self.clock_start += tgt - cur; self.time_request = None; self.new_weather = True
                     log("model time set to", tgt.isoformat(timespec="minutes"))
                 self._clock_moved((self.clock_start + timedelta(seconds=self.model_total) - clock0).total_seconds(), slept); self.dated = True; self.now_mem = None
+                if self.too_much:
+                    self._lighter()
                 if self.env != self.env_built:
                     self.failed = False
+                    self.no_room = frozenset(); self.ask_gb = 0.0; self.look_s = 15.0
+                    if self.env_built is not None and self.env["quality"] != self.env_built["quality"]: self._too_slow(-1)
                     if self.env_built is None or not env.same_but_size(self.env, self.env_built):
                         self.snap = None
                         self.new_weather = True
                     self.env_built = dict(self.env); env.now.update(self.env_built)
-                    set_size(self.env_built); self._front_seam = None
-                    log(f"domains: outer {NP} x {NP} cells, inner {NC} x {NC} cells, {NZ} levels, quality {self.env_built['quality']:.0f}")
+                    self._choose_quality()
                     log("environment", self.env_built)
                     if self.syn is not None and (self.syn.lat != self.env_built["lat"] or self.syn.land_v != self._continents()):
                         self.syn.save(); self.syn = self._syn_driver(self.env_built["lat"])
@@ -1105,6 +1214,8 @@ class Session:
                     self.resume = None
                 if self.scen_request is not None:
                     self._new_scenario()
+                if self.short:
+                    self._wait_for_room(); continue
                 self.lasted = 0.0
                 try:
                     self.run_root(); errors = 0
@@ -1131,6 +1242,8 @@ class Session:
                     self._remember_rain()
                     self.status("model_error", error=f"{type(e).__name__}: {e}"[:300])
                     self.new_weather = True
+                    if isinstance(e, MemoryError) or "out of memory" in str(e).lower():       # (CUDA's own error is no MemoryError)
+                        self.too_much = "found no room on the card", False; self.snap = None; continue
                     if self.lasted > 3600.0: errors = 0
                     if self.snap is not None:
                         self.snap = None; time.sleep(2.0); continue
@@ -1610,10 +1723,8 @@ class Session:
         from gpuwm.core.physics import initialize_physics
         from gpuwm.verify.cases.nest_ideal_common import (assemble_idealized_tree, _preserve_parent_map_policy,
                                                            consume_history_reflectivity)
-        m = dict(MODES[self.mode])
-        if self.env_built["quality"] == 2:
-            m.update(env.LIGHT)
-        dx = m["dx"]; hist = 10 * m["cadence"] if self.env_built["quality"] == 2 else self.args.hist
+        ql = self.quality; m = dict(MODES[self.mode], **env.STEPS.get(ql, {})); self.dts = m["dts"]
+        dx = m["dx"]; hist = 10 * m["cadence"] if ql == 2 else self.args.hist
         self.status("building", mode=self.mode, dx_inner=dx / RATIO)
 
         L = NP * dx
@@ -1719,7 +1830,7 @@ class Session:
 
         start = self.clock_start + timedelta(seconds=self.model_total)
         opts = single_domain_runtime_switches("thompson-mp8-shinhong-mm5-noah-rrtmg-legacy-v1")
-        ql = int(self.env_built["quality"]); radt = max(self.args.radt, LIGHT_RADT) if ql == 2 else self.args.radt
+        radt = max(self.args.radt, LIGHT_RADT) if ql == 2 else self.args.radt
         opts.update(radt=radt, radt_minutes=radt)
         if ql == 2:
             opts.update(mp_physics=6)
@@ -1874,7 +1985,7 @@ class Session:
         self.push = None; self.support = 0.0
         self.moved = 0; self.wall_anchor = time.perf_counter(); self.model_anchor = 0.0
         self.last_export = 0.0; self.last_time = 0.0; self.start_dt = start; self.elapsed = 0.0
-        self.rt_hist = []; t = time.perf_counter()
+        self.rt_hist = []; t = time.perf_counter(); self._pace = (t + 30.0, None, 0)
         self._snap_t = {}
         self.prof = dict(t0=t, out=t, m0=0.0, step=0.0, export=0.0, gc=0.0, sleep=0.0, moves=0)
         zm = np.asarray(model.nodes_by_grid_id[1].state.height_half(), np.float64)
@@ -2063,7 +2174,7 @@ class Session:
             prof["moves"] += 1
         prof["gc"] += time.perf_counter() - t_in
         if t_in - prof["t0"] >= 30.0:
-            span = t_in - prof["t0"]; free, tot = cp.cuda.runtime.memGetInfo()
+            span = t_in - prof["t0"]; free, tot = card_memory()
             log("prof", {k: round(prof[k] / span, 3) for k in ("step", "export", "gc", "sleep")},
                 dict(moves=prof["moves"], rate=round((self.elapsed - prof["m0"]) / span, 1),
                      vram_used_gb=round((tot - free) / 2**30, 1), pool_gb=round(cp.get_default_memory_pool().total_bytes() / 2**30, 1),
@@ -2085,6 +2196,7 @@ class Session:
             raise Rebuild(r, carry=keep)
         if self.mode_request:
             raise Rebuild(f"mode -> {self.mode_request}", carry=True)
+        self._keep_up(t_in)
         if t_in - self.kept_t > self.KEEP_S and self.elapsed > 0 and (self.keeper is None or not self.keeper.is_alive()):
             self._save_world(wait=False)
             cp.get_default_memory_pool().free_all_blocks()
@@ -2346,7 +2458,7 @@ class Session:
     def _step_check(self, now):
         """The wind over the ridges can outgrow the time step chosen at the build: go on with a shorter one before the
         model breaks (that cost the whole weather: fresh air, a jump of 15 K)."""
-        if now - self._cr_t < 10.0 or self.elapsed <= 0 or self.dt_now <= MODES[self.mode]["dts"][-1]:
+        if now - self._cr_t < 10.0 or self.elapsed <= 0 or self.dt_now <= self.dts[-1]:
             return
         self._cr_t = now
         st = self.model.nodes_by_grid_id[1].state

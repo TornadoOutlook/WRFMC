@@ -39,9 +39,21 @@ This is an unofficial project. It is not affiliated with ArWen, Terrain Diffusio
 | Minecraft | 1.21.11 with Fabric, single player |
 | Weather model | [ArWen 3.1.4](https://github.com/recastsystems/arwen/releases/tag/v3.1.4), exactly this version |
 
-The weather model alone takes about 4 GB of graphics memory on the Light setting and 9.5 GB on Full. Minecraft and
-Terrain Diffusion need more on top. A card with 12 GB is an estimated minimum: so far the project has only been
-tested on an RTX 5090.
+The weather model picks a quality that fits your graphics card (**Auto**, the default):
+
+| Card | Quality | Inner domain | Cells there | Graphics memory of the model | Speed |
+|---|---|---|---|---|---|
+| 24 GB and more | Full | 51 km | 200 m | 10.2 GB | 17 x |
+| 10 to 16 GB | Balanced | 30 km | 200 m | 2.9 GB | 71 x |
+| 8 GB | Compact | 43 km | 300 m | 2.9 GB | 101 x |
+| 6 GB | Small | 34 km | 300 m | 2.1 GB | 126 x |
+| any, when nothing else keeps up | Light | 48 km | 400 m | 2.2 GB | 173 x |
+
+Speed is how many times faster than real time the model runs with the whole card for itself, measured on an RTX 5070 Ti.
+The default mode needs 24, and the game gets 40 % of the card: Full does not keep up with it on that card. In the mode
+`realtime` it does, and there Auto takes it from 16 GB on. The memory is the most that was seen, also after a teleport.
+Minecraft and Terrain Diffusion need graphics memory on top. The 8 and 6 GB settings were measured on that card with the
+rest of its memory blocked, not on real 6 or 8 GB cards: please report how they do.
 
 ## Installation
 
@@ -83,8 +95,8 @@ realistic mountains and valleys are what the weather is made for.
 2. Start Minecraft and open a world. With Terrain Diffusion installed, you can pick the world type **ArWen**, which
    has continents, climate zones and a latitude of your choice.
 3. Minecraft may warn about experimental settings when you open such a world. That is normal for custom terrain.
-4. Wait until the chat says that the model is running. The very first start takes longest: the weather then stands still
-   for a few minutes while programs for your graphics card are built.
+4. Wait until the chat says that the model is running. The very first start takes longest: it downloads about 100 MB of
+   ready-made programs for your graphics card.
 
 | Key | Action |
 |---|---|
@@ -118,9 +130,11 @@ The weather of each world is saved in `sidecar/state` when you leave it, and con
 
 ## Performance
 
-If the weather falls behind (`F7`), try these in the settings, in this order:
+On **Auto** the weather goes one quality down by itself when it stays far behind, and says so in the chat. It remembers that for
+your card; set another quality once, then Auto again, to let it try anew. If it still falls
+behind (`F7`), or the game stutters, try these in the settings, in this order:
 
-1. **Model → Weather quality:** Balanced or Light.
+1. **Model → Weather quality:** Compact, Small or Light.
 2. **Clouds & sky → Cloud resolution:** Very low (the default is Low, 35%).
 3. **Model → Outer and inner domain:** smaller.
 
@@ -140,8 +154,15 @@ connects by itself, also when the sidecar is started later.
 **The sidecar runs on another computer.** Start it with `--host 0.0.0.0` and add `-Darwen.host=ADDRESS` to
 Minecraft's Java arguments. The connection has no password or encryption, so only do this in a network you trust.
 
-**The weather stands still after the very first start.** Your graphics card's programs are being built. This happens
-once and took about two minutes on a fast PC. Later starts skip it.
+**The chat says that the weather waits.** The game and other programs left less than 2.7 GB of graphics memory, too little
+for the smallest quality. Close other programs that use the graphics card, or lower the view distance. The weather starts
+by itself when there is room.
+
+**The chat says that another quality was taken.** The one you chose does not fit into the graphics memory that is free.
+Close other programs that use the graphics card and set the quality again.
+
+**The weather stands still for minutes after the very first start.** The ready-made programs for your graphics card could not be
+downloaded, and are being built. This happens once and took about two minutes on a fast PC. Later starts skip it.
 
 ## Building the mod
 
